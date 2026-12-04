@@ -1,233 +1,72 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>About Triage AI — Zero-Knowledge On-Device AI</title>
-  <meta name="description" content="Triage AI LLC is an independent software company based in Pueblo, CO. We build user-owned, zero-knowledge AI systems where your data never leaves your device.">
-  <link rel="stylesheet" href="/styles.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>About — Triage AI</title>
+  <meta name="description" content="Triage AI LLC is an independent software company based in Pueblo, CO, building zero-knowledge, user-owned AI that runs on your device.">
+  <link rel="canonical" href="https://triageai.cc/about/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <style>
-    :root {
-      --bg: #07090e;
-      --card-bg: rgba(15, 17, 24, 0.85);
-      --card-border: rgba(255, 255, 255, 0.08);
-      --accent: #16D7C5;
-      --text: #f0ede6;
-      --muted: #838a9c;
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Inter', system-ui, sans-serif;
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-
-    canvas#circuit-bg {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    header.nav-header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(7, 9, 14, 0.85);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--card-border);
-      padding: 0.85rem 2rem;
-    }
-    .nav-wrap { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
-    .brand-pill { border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 999px; padding: 0.4rem 1.4rem; font-weight: 900; letter-spacing: 0.18em; font-size: 1rem; color: #fff; text-decoration: none; background: rgba(255, 255, 255, 0.03); }
-    .nav-links { display: flex; gap: 2rem; align-items: center; }
-    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; }
-    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
-    .btn-trial { background: var(--accent); color: #04080e; font-weight: 700; font-size: 0.88rem; border: none; border-radius: 999px; padding: 0.55rem 1.35rem; text-decoration: none; }
-
-    main.page-main { position: relative; z-index: 2; max-width: 1000px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
-    .kicker { font-family: monospace; font-size: 0.75rem; color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.5rem; }
-    .h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 900; color: #fff; line-height: 1.1; margin-bottom: 1rem; }
-    .lead { font-size: 1.1rem; color: var(--muted); max-width: 620px; margin-bottom: 3rem; }
-
-    .val-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
-    .val-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 14px; padding: 1.75rem; backdrop-filter: blur(12px); }
-    .val-card .icon { font-size: 1.8rem; margin-bottom: 0.75rem; }
-    .val-card h3 { font-size: 1.1rem; font-weight: 800; color: #fff; margin-bottom: 0.5rem; }
-    .val-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
-
-    .mission-box { background: rgba(22, 215, 197, 0.05); border: 1px solid rgba(22, 215, 197, 0.25); border-radius: 16px; padding: 2.5rem; margin-top: 3.5rem; text-align: center; }
-    .mission-box blockquote { font-size: 1.25rem; font-style: italic; color: #fff; max-width: 680px; margin: 1rem auto; line-height: 1.6; }
-
-    footer { border-top: 1px solid var(--card-border); padding: 2.5rem 1.5rem; text-align: center; font-size: 0.82rem; color: var(--muted); position: relative; z-index: 2; }
-    footer nav { display: flex; gap: 1.5rem; justify-content: center; margin-top: 0.75rem; }
-    footer nav a { color: var(--accent); text-decoration: none; }
-  </style>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/site.js"></script>
 </head>
 <body>
-
-  <canvas id="circuit-bg"></canvas>
-
-  <header class="nav-header">
-    <div class="nav-wrap">
-      <a href="/" class="brand-pill">TRIAGE</a>
-      <nav class="nav-links">
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas id="circuit-bg" aria-hidden="true"></canvas>
+  <header class="site-header">
+    <div class="hdr">
+      <a href="/" class="brand" aria-label="Triage AI home">TRIAGE</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="nav" aria-label="Primary">
         <a href="/#editions">Editions</a>
         <a href="/how-it-works/">How it works</a>
-        <a href="/about/" class="active">About</a>
         <a href="/security/">Security</a>
         <a href="/pricing/">Pricing</a>
-        <a href="/download/">Download</a>
+        <a href="/about/" aria-current="page">About</a>
+        <a href="/contact/">Contact</a>
       </nav>
-      <a href="/download/" class="btn-trial">Start Free Trial</a>
+      <a href="/download/" class="btn btn-p btn-sm">Download</a>
     </div>
   </header>
 
-  <main class="page-main">
-    <span class="kicker">ABOUT TRIAGE AI</span>
-    <h1 class="h1">AI that works <span style="color: var(--accent);">for you.</span></h1>
-    <p class="lead">Triage AI LLC is an independent software company based in Pueblo, CO. We build zero-knowledge, user-owned AI systems — autonomous intelligence that works for the person running it, not the company that made it.</p>
-
-    <div class="val-grid">
-      <div class="val-card">
-        <div class="icon">🔒</div>
-        <h3>Your Data is Yours</h3>
-        <p>We design every feature with one constraint: your data never leaves your device. No analytics. No training data harvesting. No exceptions.</p>
+  <main id="main">
+    <section class="wrap">
+      <p class="eyebrow">About Triage AI</p>
+      <h1 class="h1">AI that works for <span class="hl">you.</span></h1>
+      <p class="lead">Triage AI LLC is an independent software company based in Pueblo, CO. We build zero-knowledge, user-owned AI systems &mdash; autonomous intelligence that works for the person running it, not the company that made it.</p>
+    </section>
+    <section class="wrap" style="padding-top:0">
+      <div class="card-grid">
+        <article class="card"><h3>Your data is yours</h3><p>We design every feature around one constraint: your data never leaves your device. No analytics. No training-data harvesting.</p></article>
+        <article class="card"><h3>Autonomy is earned</h3><p>Triage earns trust through a verifiable, local Trust Meter built from your own decisions. You control when and how much autonomy it has.</p></article>
+        <article class="card"><h3>Transparent by design</h3><p>Every action Triage takes in autonomous mode is logged in a local audit trail you can inspect at any time.</p></article>
+        <article class="card"><h3>No account required</h3><p>Your license is a signed file on your device. There is no Triage user account to create, breach or subpoena.</p></article>
       </div>
-      <div class="val-card">
-        <div class="icon">⚙️</div>
-        <h3>Autonomy is Earned</h3>
-        <p>Triage doesn't demand trust — it earns it through a verifiable, local trust score built from your own decisions. You control when and how much autonomy it has.</p>
+    </section>
+    <section class="band">
+      <div class="wrap wrap-narrow">
+        <p class="eyebrow">Our mission</p>
+        <h2 class="h2">AI should work for the person using it.</h2>
+        <p class="lead">Not collect data about them, not require an account, not report home. Triage is our answer to AI products that treat users as the product.</p>
+        <div class="acts">
+          <a href="/contact/" class="btn btn-p">Contact us</a>
+          <a href="/security/" class="btn btn-g">Security model</a>
+        </div>
       </div>
-      <div class="val-card">
-        <div class="icon">🪟</div>
-        <h3>Transparent by Design</h3>
-        <p>Every action Triage takes in autonomous mode is logged in a local audit trail you can inspect at any time. No black boxes. No hidden behavior.</p>
-      </div>
-      <div class="val-card">
-        <div class="icon">🚫</div>
-        <h3>No Account Required</h3>
-        <p>Your license is a signed file on your device. There is no Triage account to create, breach, or subpoena. We genuinely can't see you.</p>
-      </div>
-    </div>
-
-    <div class="mission-box">
-      <span class="kicker">OUR MISSION</span>
-      <blockquote>
-        "AI should work for the person using it — not collect data about them, not require an account, not report home. Triage is our answer to every AI product that treats users as the product."
-      </blockquote>
-      <p style="font-size: 0.82rem; color: var(--muted); margin-top: 1rem; font-family: monospace;">Triage AI LLC &bull; Pueblo, CO</p>
-    </div>
+    </section>
   </main>
 
-  <footer>
-    <p>&copy; 2026 Triage AI LLC &mdash; Built in Pueblo, CO.</p>
-    <nav>
-      <a href="/privacy/">Privacy</a>
-      <a href="/terms/">Terms</a>
-      <a href="/security/">Security</a>
-      <a href="/pricing/">Pricing</a>
-    </nav>
+  <footer class="site-footer">
+    <div class="ftr">
+      <div class="ftr-top">
+        <div><div class="ftr-brand">TRIAGE</div><p class="ftr-blurb">Private, on-device AI email triage from Triage AI LLC.</p></div>
+        <nav aria-label="Product"><h2>Product</h2><ul><li><a href="/download/">Download</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/security/">Security</a></li></ul></nav>
+        <nav aria-label="Company"><h2>Company</h2><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
+        <nav aria-label="Legal"><h2>Legal</h2><ul><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/terms/">Terms of Service</a></li><li><a href="/eula/">EULA</a></li></ul></nav>
+      </div>
+      <div class="ftr-bot"><span>&copy; 2026 Triage AI LLC. All rights reserved.</span><span>Pueblo, CO</span></div>
+    </div>
   </footer>
-
-  <script>
-  (function(){
-    const canvas = document.getElementById('circuit-bg');
-    const ctx = canvas.getContext('2d');
-    let W, H, nodes = [], segs = [], particles = [];
-
-    function resize(){ W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
-
-    function init(){
-      resize(); nodes = []; segs = []; particles = [];
-      const gx = 65, gy = 65;
-      const cols = Math.ceil(W / gx) + 1;
-      const rows = Math.ceil(H / gy) + 1;
-
-      for(let r = 0; r < rows; r++){
-        for(let c = 0; c < cols; c++){
-          if(Math.random() < 0.42){
-            nodes.push({ x: c * gx + (Math.random() - 0.5) * 16, y: r * gy + (Math.random() - 0.5) * 16 });
-          }
-        }
-      }
-
-      for(let i = 0; i < nodes.length; i++){
-        for(let j = i + 1; j < nodes.length; j++){
-          const dx = nodes[j].x - nodes[i].x;
-          const dy = nodes[j].y - nodes[i].y;
-          const dist = Math.hypot(dx, dy);
-          if(dist < 130 && Math.random() < 0.35){
-            segs.push({ a: nodes[i], b: nodes[j], mx: nodes[j].x, my: nodes[i].y });
-          }
-        }
-      }
-
-      const particleCount = Math.min(segs.length, 75);
-      for(let k = 0; k < particleCount; k++){
-        const s = segs[Math.floor(Math.random() * segs.length)];
-        particles.push({ seg: s, t: Math.random(), speed: (0.001 + Math.random() * 0.0018) * (Math.random() < 0.5 ? 1 : -1) });
-      }
-    }
-
-    function ptOnSeg(s, t){
-      const l1 = Math.hypot(s.mx - s.a.x, s.my - s.a.y);
-      const l2 = Math.hypot(s.b.x - s.mx, s.b.y - s.my);
-      const tot = l1 + l2 || 1;
-      const d = t * tot;
-      if(d <= l1){ const u = l1 ? d / l1 : 0; return { x: s.a.x + (s.mx - s.a.x) * u, y: s.a.y + (s.my - s.a.y) * u }; }
-      const u = l2 ? (d - l1) / l2 : 0;
-      return { x: s.mx + (s.b.x - s.mx) * u, y: s.my + (s.b.y - s.my) * u };
-    }
-
-    function draw(){
-      ctx.clearRect(0, 0, W, H);
-      ctx.lineWidth = 1;
-
-      segs.forEach(s => {
-        ctx.strokeStyle = 'rgba(22, 215, 197, 0.08)';
-        ctx.beginPath();
-        ctx.moveTo(s.a.x, s.a.y);
-        ctx.lineTo(s.mx, s.my);
-        ctx.lineTo(s.b.x, s.b.y);
-        ctx.stroke();
-      });
-
-      nodes.forEach(n => {
-        ctx.beginPath();
-        ctx.arc(n.x, n.y, 1.8, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(22, 215, 197, 0.25)';
-        ctx.fill();
-      });
-
-      particles.forEach(p => {
-        p.t += p.speed;
-        if(p.t > 1) p.t = 0;
-        if(p.t < 0) p.t = 1;
-        const pt = ptOnSeg(p.seg, p.t);
-        const g = ctx.createRadialGradient(pt.x, pt.y, 0, pt.x, pt.y, 8);
-        g.addColorStop(0, 'rgba(22, 215, 197, 0.95)');
-        g.addColorStop(0.4, 'rgba(22, 215, 197, 0.35)');
-        g.addColorStop(1, 'rgba(22, 215, 197, 0)');
-        ctx.beginPath();
-        ctx.arc(pt.x, pt.y, 8, 0, Math.PI * 2);
-        ctx.fillStyle = g;
-        ctx.fill();
-      });
-
-      requestAnimationFrame(draw);
-    }
-
-    window.addEventListener('resize', init);
-    init();
-    draw();
-  })();
-  </script>
 </body>
 </html>

@@ -1,567 +1,125 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Triage — Pricing</title>
-  <meta name="description" content="Triage pricing — 7-day free trial. Pro, Family, Business, and Enterprise plans. Zero knowledge, on-device AI."/>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
-  <style>
-    :root {
-      --bg: #07090e;
-      --card-bg: rgba(13, 17, 25, 0.85);
-      --card-border: rgba(255, 255, 255, 0.08);
-      --accent: #16D7C5;
-      --accent-glow: rgba(22, 215, 197, 0.25);
-      --text: #f0ede6;
-      --muted: #838a9c;
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html, body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    /* FLOWING CIRCUITRY BACKGROUND */
-    canvas#circuit-bg {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    /* TOP NAVIGATION BAR */
-    header.nav-header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(7, 9, 14, 0.85);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--card-border);
-      padding: 0.85rem 2rem;
-    }
-    .nav-wrap {
-      max-width: 1280px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .brand-pill {
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 999px;
-      padding: 0.4rem 1.4rem;
-      font-weight: 900;
-      letter-spacing: 0.18em;
-      font-size: 1rem;
-      color: #fff;
-      text-decoration: none;
-      background: rgba(255, 255, 255, 0.03);
-    }
-    .nav-links {
-      display: flex;
-      gap: 2rem;
-      align-items: center;
-    }
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: color 0.2s ease;
-    }
-    .nav-links a:hover, .nav-links a.active {
-      color: var(--accent);
-    }
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-    .btn-trial {
-      background: var(--accent);
-      color: #04080e;
-      font-weight: 700;
-      font-size: 0.88rem;
-      border: none;
-      border-radius: 999px;
-      padding: 0.55rem 1.35rem;
-      cursor: pointer;
-      text-decoration: none;
-      transition: transform 0.2s ease, filter 0.2s ease;
-    }
-    .btn-trial:hover {
-      filter: brightness(1.1);
-      transform: translateY(-1px);
-    }
-    .btn-expand {
-      background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 8px;
-      width: 36px;
-      height: 36px;
-      display: grid;
-      place-items: center;
-      color: #fff;
-      cursor: pointer;
-    }
-
-    /* MAIN CONTENT AREA */
-    main.page-main {
-      position: relative;
-      z-index: 2;
-      max-width: 1380px;
-      margin: 0 auto;
-      padding: 3rem 1.5rem 5rem;
-    }
-
-    /* 4-COLUMN PRICING GRID */
-    .pricing-grid-4col {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1.25rem;
-      align-items: stretch;
-    }
-    @media (max-width: 1100px) {
-      .pricing-grid-4col { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 650px) {
-      .pricing-grid-4col { grid-template-columns: 1fr; }
-    }
-
-    .p-column {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 2rem 1.5rem 1.75rem;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      backdrop-filter: blur(12px);
-      transition: border-color 0.25s ease, transform 0.25s ease;
-    }
-    .p-column:hover {
-      border-color: rgba(22, 215, 197, 0.3);
-      transform: translateY(-2px);
-    }
-    .p-column.featured {
-      border-color: var(--accent);
-      box-shadow: inset 0 0 30px rgba(22, 215, 197, 0.05);
-    }
-
-    .col-header {
-      margin-bottom: 1.5rem;
-    }
-    .col-badge {
-      display: inline-block;
-      background: var(--accent);
-      color: #04080e;
-      font-size: 0.65rem;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      padding: 0.2rem 0.6rem;
-      border-radius: 999px;
-      margin-bottom: 0.75rem;
-    }
-    .price-number {
-      font-size: 2.75rem;
-      font-weight: 900;
-      line-height: 1;
-      color: #fff;
-    }
-    .price-unit {
-      font-size: 0.95rem;
-      font-weight: 400;
-      color: var(--muted);
-    }
-    .seats-lbl {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-top: 0.4rem;
-    }
-
-    /* FEATURES LIST */
-    .features-list {
-      list-style: none;
-      margin-bottom: 2rem;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-    .features-list li {
-      font-size: 0.88rem;
-      color: rgba(240, 237, 230, 0.85);
-      line-height: 1.4;
-    }
-
-    /* BOTTOM CTA BUTTONS */
-    .col-footer {
-      margin-top: auto;
-    }
-    .btn-col-cta {
-      width: 100%;
-      background: var(--accent);
-      color: #04080e;
-      font-weight: 800;
-      font-size: 0.9rem;
-      padding: 0.85rem;
-      border: none;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      box-shadow: 0 0 15px var(--accent-glow);
-    }
-    .btn-col-cta:hover {
-      filter: brightness(1.12);
-      box-shadow: 0 0 25px rgba(22, 215, 197, 0.4);
-    }
-    .btn-col-cta.outline {
-      background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #fff;
-      box-shadow: none;
-    }
-    .btn-col-cta.outline:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    /* SEAT TABLE IN ENTERPRISE COLUMN */
-    .seat-table-card {
-      background: rgba(4, 8, 14, 0.6);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 10px;
-      padding: 0.75rem;
-      margin: 1rem 0 1.25rem;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.75rem;
-    }
-    .st-header {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      color: var(--muted);
-      padding-bottom: 0.4rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-    .st-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      padding: 0.4rem 0;
-      color: rgba(240, 237, 230, 0.8);
-      align-items: center;
-    }
-    .st-row.highlight {
-      background: rgba(22, 215, 197, 0.1);
-      border-radius: 6px;
-      font-weight: 700;
-      color: #fff;
-    }
-    .best-badge {
-      background: var(--accent);
-      color: #04080e;
-      font-size: 0.55rem;
-      font-weight: 900;
-      padding: 0.1rem 0.35rem;
-      border-radius: 3px;
-      margin-top: 0.15rem;
-      display: inline-block;
-    }
-    .ent-note {
-      font-size: 0.72rem;
-      color: var(--muted);
-      line-height: 1.45;
-      margin-bottom: 1rem;
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Pricing — Triage AI</title>
+  <meta name="description" content="Triage AI pricing for individuals, families, businesses and enterprises. 14-day money-back guarantee.">
+  <link rel="canonical" href="https://triageai.cc/pricing/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/site.js"></script>
 </head>
 <body>
-
-<canvas id="circuit-bg"></canvas>
-
-<header class="nav-header">
-  <div class="nav-wrap">
-    <a href="/" class="brand-pill">TRIAGE</a>
-    <nav class="nav-links">
-      <a href="/#features">Features</a>
-      <a href="/how-it-works/">How it works</a>
-      <a href="/security/">Security</a>
-      <a href="/pricing/" class="active">Pricing</a>
-      <a href="/#download">Download</a>
-    </nav>
-    <div class="nav-actions">
-      <a href="/pricing/" class="btn-trial">Start Free Trial</a>
-      <button class="btn-expand" aria-label="Menu">⤢</button>
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas id="circuit-bg" aria-hidden="true"></canvas>
+  <header class="site-header">
+    <div class="hdr">
+      <a href="/" class="brand" aria-label="Triage AI home">TRIAGE</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="nav" aria-label="Primary">
+        <a href="/#editions">Editions</a>
+        <a href="/how-it-works/">How it works</a>
+        <a href="/security/">Security</a>
+        <a href="/pricing/" aria-current="page">Pricing</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+      <a href="/download/" class="btn btn-p btn-sm">Download</a>
     </div>
-  </div>
-</header>
+  </header>
 
-<main class="page-main">
-  <div class="pricing-grid-4col">
-
-    <!-- COL 1: INDIVIDUAL / PRO ($12 / month) -->
-    <article class="p-column">
-      <div class="col-header">
-        <div class="price-number">$12 <span class="price-unit">/ month</span></div>
-        <div class="seats-lbl">For individuals</div>
+  <main id="main">
+    <section class="wrap">
+      <p class="eyebrow">Pricing</p>
+      <h1 class="h1">Simple, <span class="hl">private</span> pricing.</h1>
+      <p class="lead">Every plan includes all AI features, runs on your device and is backed by a 14-day money-back guarantee. Payments are handled by Paddle, our Merchant of Record.</p>
+      <p id="checkout-status" class="status" role="status" aria-live="polite"></p>
+    </section>
+    <section class="wrap" style="padding-top:0">
+      <div class="price-grid">
+        <article class="card">
+          <h2>Pro</h2>
+          <p class="price">$12<small>/mo</small></p>
+          <p>For individuals.</p>
+          <ul><li>All AI features</li><li>Inbox triage</li><li>Autonomous mode</li><li>TOTP 2FA</li></ul>
+          <button type="button" class="btn btn-p" data-price="pri_01m1r640zg5bwq5qv4hn72f8ap">Buy Pro</button>
+        </article>
+        <article class="card featured">
+          <span class="badge">Most popular</span>
+          <h2>Family</h2>
+          <p class="price">$29<small>/mo</small></p>
+          <p>4 seats.</p>
+          <ul><li>Everything in Pro</li><li>4 seats</li><li>Shared billing</li></ul>
+          <button type="button" class="btn btn-p" data-price="pri_01m1r6836wwnjet109eatw52w1">Buy Family</button>
+        </article>
+        <article class="card">
+          <h2>Business</h2>
+          <p class="price">$45<small>/mo</small></p>
+          <p>5 seats.</p>
+          <ul><li>Everything in Pro</li><li>5 seats</li><li>Team management</li><li>Priority support</li></ul>
+          <button type="button" class="btn btn-p" data-price="pri_01m1r6cqphmxafkehfew7w8pab">Buy Business</button>
+        </article>
+        <article class="card">
+          <h2>Enterprise</h2>
+          <p class="price">$540<small>/seat/yr</small></p>
+          <p>Up to 100 seats.</p>
+          <ul><li>Everything in Business</li><li>Custom deployment</li><li>Dedicated support</li></ul>
+          <a class="btn btn-g" data-contact data-subject="Enterprise quote" href="/contact/">Request a quote</a>
+        </article>
       </div>
-      <ul class="features-list">
-        <li>All AI features</li>
-        <li>Inbox triage</li>
-        <li>Autonomous mode</li>
-        <li>TOTP 2FA</li>
-        <li>Windows · Android · Linux · iOS</li>
-      </ul>
-      <div class="col-footer">
-        <button class="btn-col-cta" onclick="buy('pri_01m1r640zg5bwq5qv4hn72f8ap')">Start Free Trial</button>
+    </section>
+    <section class="wrap wrap-narrow">
+      <h2 class="h2">Enterprise seat pricing</h2>
+      <div class="table-wrap"><table class="seat-table">
+        <thead><tr><th scope="col">Seats</th><th scope="col">Per year</th></tr></thead>
+        <tbody>
+          <tr><td>10</td><td>$5,400</td></tr>
+          <tr><td>20</td><td>$10,800</td></tr>
+          <tr><td>30</td><td>$16,200</td></tr>
+          <tr><td>40</td><td>$21,600</td></tr>
+          <tr><td>50</td><td>$27,000</td></tr>
+          <tr><td>100</td><td>$54,000 (best value)</td></tr>
+        </tbody></table></div>
+      <p class="note">More than 100 seats? <a data-contact data-subject="Enterprise quote" href="/contact/">Contact us</a>. Available on Windows and Android; Linux and iOS coming soon. See the <a href="/terms/#refunds">refund policy</a>.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="ftr">
+      <div class="ftr-top">
+        <div><div class="ftr-brand">TRIAGE</div><p class="ftr-blurb">Private, on-device AI email triage from Triage AI LLC.</p></div>
+        <nav aria-label="Product"><h2>Product</h2><ul><li><a href="/download/">Download</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/security/">Security</a></li></ul></nav>
+        <nav aria-label="Company"><h2>Company</h2><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
+        <nav aria-label="Legal"><h2>Legal</h2><ul><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/terms/">Terms of Service</a></li><li><a href="/eula/">EULA</a></li></ul></nav>
       </div>
-    </article>
+      <div class="ftr-bot"><span>&copy; 2026 Triage AI LLC. All rights reserved.</span><span>Pueblo, CO</span></div>
+    </div>
+  </footer>
 
-    <!-- COL 2: FAMILY ($29 / month) -->
-    <article class="p-column featured">
-      <div class="col-header">
-        <span class="col-badge">FAMILY · Most Popular</span>
-        <div class="price-number">$29 <span class="price-unit">/ month</span></div>
-        <div class="seats-lbl">4 seats</div>
-      </div>
-      <ul class="features-list">
-        <li>Everything in Pro</li>
-        <li>4 user seats</li>
-        <li>Shared billing</li>
-      </ul>
-      <div class="col-footer">
-        <button class="btn-col-cta" onclick="buy('pri_01m1r6836wwnjet109eatw52w1')">Start Free Trial</button>
-      </div>
-    </article>
-
-    <!-- COL 3: BUSINESS ($45 / month) -->
-    <article class="p-column">
-      <div class="col-header">
-        <div class="price-number">$45 <span class="price-unit">/ month</span></div>
-        <div class="seats-lbl">5 seats</div>
-      </div>
-      <ul class="features-list">
-        <li>Everything in Family</li>
-        <li>5 user seats</li>
-        <li>Team management</li>
-        <li>Priority support</li>
-      </ul>
-      <div class="col-footer">
-        <button class="btn-col-cta" onclick="buy('pri_01m1r6cqphmxafkehfew7w8pab')">Start Free Trial</button>
-      </div>
-    </article>
-
-    <!-- COL 4: ENTERPRISE ($54,000 / year) -->
-    <article class="p-column">
-      <div class="col-header">
-        <div class="price-number">$54,000 <span class="price-unit">/ year</span></div>
-        <div class="seats-lbl">100 seats</div>
-      </div>
-
-      <div class="seat-table-card">
-        <div class="st-header">
-          <span>SEATS</span>
-          <span>ANNUAL PRICE</span>
-          <span>PER SEAT</span>
-        </div>
-        <div class="st-row">
-          <span>10 seats</span>
-          <span>$5,400 / yr</span>
-          <span>$540/seat</span>
-        </div>
-        <div class="st-row">
-          <span>20 seats</span>
-          <span>$10,800 / yr</span>
-          <span>$540/seat</span>
-        </div>
-        <div class="st-row">
-          <span>30 seats</span>
-          <span>$16,200 / yr</span>
-          <span>$540/seat</span>
-        </div>
-        <div class="st-row">
-          <span>40 seats</span>
-          <span>$21,600 / yr</span>
-          <span>$540/seat</span>
-        </div>
-        <div class="st-row">
-          <span>50 seats</span>
-          <span>$27,000 / yr</span>
-          <span>$540/seat</span>
-        </div>
-        <div class="st-row highlight">
-          <div>
-            <span>100 seats</span><br/>
-            <span class="best-badge">BEST VALUE</span>
-          </div>
-          <span>$54,000 / yr</span>
-          <span>$540/seat</span>
-        </div>
-      </div>
-
-      <p class="ent-note">All tiers billed annually. Volume above 100 seats? Contact us for a custom quote.</p>
-
-      <ul class="features-list">
-        <li>Everything in Business</li>
-        <li>Up to 100 seats</li>
-        <li>Custom deployment</li>
-        <li>Dedicated support</li>
-      </ul>
-
-      <div class="col-footer">
-        <button class="btn-col-cta outline" onclick="window.location.href='mailto:sales@triageai.cc'">Contact Us</button>
-        <p style="text-align:center;font-size:0.72rem;color:var(--muted);margin-top:0.5rem;font-family:'IBM Plex Mono',monospace;">
-          Billed annually · $540 per seat
-        </p>
-      </div>
-    </article>
-
-  </div>
-</main>
-
-<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
-<script>
-  if (window.Paddle) {
-    Paddle.Initialize({
-      token: 'live_9f9a22f3f14846f2594a3c91721',
-      eventCallback: function(event) {
-        if (event.name === 'checkout.completed') {
-          console.log('Checkout completed:', event.data);
-        }
-      }
-    });
-  }
-  function buy(priceId) {
-    if (window.Paddle && Paddle.Checkout) {
-      Paddle.Checkout.open({
-        items: [{ priceId: priceId, quantity: 1 }],
-        settings: {
-          variant: 'one-page',
-          displayMode: 'overlay',
-          theme: 'dark'
-        }
+  <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+  <script>
+    (function () {
+      var status = document.getElementById('checkout-status');
+      var ready = false;
+      try {
+        Paddle.Initialize({ token: 'live_9f9a22f3f14846f2594a3c91721' });
+        ready = true;
+      } catch (e) {}
+      document.querySelectorAll('[data-price]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          if (!ready) {
+            status.textContent = 'Checkout could not load. Please disable content blockers and reload, or contact us.';
+            return;
+          }
+          Paddle.Checkout.open({
+            items: [{ priceId: b.getAttribute('data-price'), quantity: 1 }],
+            settings: { variant: 'one-page', displayMode: 'overlay', theme: 'dark' }
+          });
+        });
       });
-    } else {
-      alert('Paddle Checkout is initializing. Please try again in a moment.');
-    }
-  }
-
-/* ── ANIMATED FLOWING CIRCUITRY BACKGROUND ── */
-(function(){
-  const canvas = document.getElementById('circuit-bg');
-  const ctx = canvas.getContext('2d');
-  let W, H, nodes = [], segs = [], particles = [];
-
-  function resize(){
-    W = canvas.width = window.innerWidth;
-    H = canvas.height = window.innerHeight;
-  }
-
-  function init(){
-    resize();
-    nodes = []; segs = []; particles = [];
-    const gx = 65, gy = 65;
-    const cols = Math.ceil(W / gx) + 1;
-    const rows = Math.ceil(H / gy) + 1;
-
-    for(let r = 0; r < rows; r++){
-      for(let c = 0; c < cols; c++){
-        if(Math.random() < 0.42){
-          nodes.push({ x: c * gx + (Math.random() - 0.5) * 18, y: r * gy + (Math.random() - 0.5) * 18 });
-        }
-      }
-    }
-
-    for(let i = 0; i < nodes.length; i++){
-      for(let j = i + 1; j < nodes.length; j++){
-        const dx = nodes[j].x - nodes[i].x;
-        const dy = nodes[j].y - nodes[i].y;
-        const dist = Math.hypot(dx, dy);
-        if(dist < 140 && Math.random() < 0.38){
-          segs.push({ a: nodes[i], b: nodes[j], mx: nodes[j].x, my: nodes[i].y });
-        }
-      }
-    }
-
-    const particleCount = Math.min(segs.length, 75);
-    for(let k = 0; k < particleCount; k++){
-      const s = segs[Math.floor(Math.random() * segs.length)];
-      particles.push({
-        seg: s,
-        t: Math.random(),
-        speed: (0.001 + Math.random() * 0.0018) * (Math.random() < 0.5 ? 1 : -1)
-      });
-    }
-  }
-
-  function ptOnSeg(s, t){
-    const l1 = Math.hypot(s.mx - s.a.x, s.my - s.a.y);
-    const l2 = Math.hypot(s.b.x - s.mx, s.b.y - s.my);
-    const tot = l1 + l2 || 1;
-    const d = t * tot;
-    if(d <= l1){
-      const u = l1 ? d / l1 : 0;
-      return { x: s.a.x + (s.mx - s.a.x) * u, y: s.a.y + (s.my - s.a.y) * u };
-    }
-    const u = l2 ? (d - l1) / l2 : 0;
-    return { x: s.mx + (s.b.x - s.mx) * u, y: s.my + (s.b.y - s.my) * u };
-  }
-
-  function draw(){
-    ctx.clearRect(0, 0, W, H);
-    ctx.lineWidth = 1;
-
-    segs.forEach(s => {
-      ctx.strokeStyle = 'rgba(22, 215, 197, 0.08)';
-      ctx.beginPath();
-      ctx.moveTo(s.a.x, s.a.y);
-      ctx.lineTo(s.mx, s.my);
-      ctx.lineTo(s.b.x, s.b.y);
-      ctx.stroke();
-    });
-
-    nodes.forEach(n => {
-      ctx.beginPath();
-      ctx.arc(n.x, n.y, 1.8, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(22, 215, 197, 0.25)';
-      ctx.fill();
-    });
-
-    particles.forEach(p => {
-      p.t += p.speed;
-      if(p.t > 1) p.t = 0;
-      if(p.t < 0) p.t = 1;
-      const pt = ptOnSeg(p.seg, p.t);
-      const g = ctx.createRadialGradient(pt.x, pt.y, 0, pt.x, pt.y, 8);
-      g.addColorStop(0, 'rgba(22, 215, 197, 0.95)');
-      g.addColorStop(0.4, 'rgba(22, 215, 197, 0.35)');
-      g.addColorStop(1, 'rgba(22, 215, 197, 0)');
-      ctx.beginPath();
-      ctx.arc(pt.x, pt.y, 8, 0, Math.PI * 2);
-      ctx.fillStyle = g;
-      ctx.fill();
-    });
-
-    requestAnimationFrame(draw);
-  }
-
-  window.addEventListener('resize', init);
-  init();
-  draw();
-})();
-</script>
-
+    })();
+  </script>
 </body>
 </html>

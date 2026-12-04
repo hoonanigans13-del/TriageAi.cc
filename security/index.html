@@ -1,151 +1,84 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Security — Triage AI Zero-Knowledge Design</title>
-  <meta name="description" content="Triage's full security model: AES-256 on-device vault, zero network calls, local-only AI processing, and responsible disclosure.">
-  <link rel="stylesheet" href="/styles.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Security — Triage AI</title>
+  <meta name="description" content="Triage AI security model: encrypted local vault, on-device inference, local audit log, offline license verification and no user accounts.">
+  <link rel="canonical" href="https://triageai.cc/security/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <style>
-    .sec-hero{padding:7rem 0 4rem}
-    .sec-hero .lead{max-width:580px}
-    .model-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem;margin-top:2.5rem}
-    .model-card{padding:1.75rem;border:1px solid rgba(255,255,255,.07);border-radius:10px;background:rgba(255,255,255,.02)}
-    .model-card.highlight{border-color:rgba(22,215,197,.3);background:rgba(22,215,197,.03)}
-    .model-ico{font-size:1.5rem;margin-bottom:1rem}
-    .model-card h3{font-size:.95rem;font-weight:700;margin-bottom:.5rem}
-    .model-card p{font-size:.86rem;color:rgba(255,255,255,.52);line-height:1.6}
-    .spec-band{padding:4rem 0;background:rgba(22,215,197,.03);border-top:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07)}
-    .spec-table{width:100%;border-collapse:collapse;margin-top:2rem;font-size:.86rem}
-    .spec-table th{text-align:left;padding:.75rem 1rem;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:#16D7C5;font-family:monospace;border-bottom:1px solid rgba(255,255,255,.08)}
-    .spec-table td{padding:.85rem 1rem;border-bottom:1px solid rgba(255,255,255,.05);color:rgba(255,255,255,.7)}
-    .spec-table td:last-child{font-family:monospace;font-size:.82rem;color:#16D7C5}
-    .disc-sect{padding:4rem 0}
-    .disc-box{border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:2rem;background:rgba(255,255,255,.02);max-width:640px}
-    .disc-box h3{font-size:1rem;font-weight:700;margin-bottom:.75rem}
-    .disc-box p{font-size:.86rem;color:rgba(255,255,255,.55);line-height:1.7;margin-bottom:.75rem}
-    .disc-box a{color:#16D7C5;text-decoration:none}
-    .disc-box a:hover{text-decoration:underline}
-    .acts{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem}
-  </style>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/site.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+  <canvas id="circuit-bg" aria-hidden="true"></canvas>
   <header class="site-header">
-    <div class="hdr wrap">
-      <a href="/" class="logo">
-        <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-          <path d="M14 2L26 8V20L14 26L2 20V8L14 2Z" fill="#16D7C5" opacity=".12" stroke="#16D7C5" stroke-width="1.5"/>
-          <path d="M14 7L21 11V17L14 21L7 17V11L14 7Z" fill="#16D7C5" opacity=".25"/>
-          <circle cx="14" cy="14" r="2.5" fill="#16D7C5"/>
-        </svg>
-        Triage
-      </a>
-      <nav class="nav" aria-label="Primary">
+    <div class="hdr">
+      <a href="/" class="brand" aria-label="Triage AI home">TRIAGE</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="nav" aria-label="Primary">
+        <a href="/#editions">Editions</a>
         <a href="/how-it-works/">How it works</a>
-        <a href="/about/">About</a>
         <a href="/security/" aria-current="page">Security</a>
         <a href="/pricing/">Pricing</a>
-        <a href="mailto:triageaiinbox@gmail.com" class="btn-nav">Contact</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
       </nav>
+      <a href="/download/" class="btn btn-p btn-sm">Download</a>
     </div>
   </header>
+
   <main id="main">
-    <section class="sec-hero">
-      <div class="wrap">
-        <p class="eyebrow">Security model</p>
-        <h1 class="h1">No cloud. <em style="font-style:normal;color:#16D7C5">No exceptions.</em></h1>
-        <p class="lead">Triage is built around a single constraint: your data never leaves your device. Everything — storage, inference, decision history — runs locally in an encrypted vault only you control.</p>
+    <section class="wrap">
+      <p class="eyebrow">Security</p>
+      <h1 class="h1">No cloud. <span class="hl">No exceptions.</span></h1>
+      <p class="lead">Triage is built so that there is nothing of yours for us to protect on our side: your mail, your vault and your decisions stay on your device.</p>
+    </section>
+    <section class="wrap" style="padding-top:0">
+      <div class="card-grid">
+        <article class="card"><h3>AES-256 vault</h3><p>The Secure Edition encrypts its local database, email cache and audit history with AES-256-GCM, protected by your master passphrase.</p></article>
+        <article class="card"><h3>No network calls for processing</h3><p>Triage does not send your email content to Triage AI servers or to cloud AI providers.</p></article>
+        <article class="card"><h3>On-device inference</h3><p>AI models run locally on your hardware.</p></article>
+        <article class="card"><h3>Local audit log</h3><p>Every autonomous action is recorded in a tamper-evident log stored on your device.</p></article>
+        <article class="card"><h3>Offline license</h3><p>Licenses are signed <code>.triage-license</code> files verified on-device with Ed25519. No activation server.</p></article>
+        <article class="card"><h3>No account or breach surface</h3><p>We operate no user-account database. The app connects directly from your device to your mail server over IMAP.</p></article>
       </div>
     </section>
-    <hr class="divider">
-    <section class="wrap" style="padding:4rem 0">
-      <p class="eyebrow">Core security properties</p>
-      <h2 class="h2">How we protect your data.</h2>
-      <div class="model-grid">
-        <div class="model-card highlight">
-          <div class="model-ico">🔒</div>
-          <h3>AES-256 on-device vault</h3>
-          <p>Every email, task, preference, and decision Triage touches is encrypted with AES-256-GCM. The key is derived from your device's secure enclave — only you can decrypt it.</p>
-        </div>
-        <div class="model-card">
-          <div class="model-ico">📵</div>
-          <h3>Zero network calls</h3>
-          <p>Triage does not phone home. After the initial OAuth handshake with your email provider, all processing is local. We receive no telemetry, crash reports, or usage data.</p>
-        </div>
-        <div class="model-card">
-          <div class="model-ico">🧠</div>
-          <h3>On-device inference</h3>
-          <p>The AI model that powers Triage runs entirely on your device. No request is sent to an AI API. No prompt data leaves your vault under any circumstances.</p>
-        </div>
-        <div class="model-card">
-          <div class="model-ico">📋</div>
-          <h3>Local audit log</h3>
-          <p>Every action taken in autonomous mode is written to a tamper-evident local audit log. You can inspect, export, or delete it at any time from the settings panel.</p>
-        </div>
-        <div class="model-card">
-          <div class="model-ico">🪪</div>
-          <h3>Offline license</h3>
-          <p>Your Pro or Family license is a cryptographically signed file stored on your device. There is no activation server to be unavailable or to record your usage.</p>
-        </div>
-        <div class="model-card">
-          <div class="model-ico">🚫</div>
-          <h3>No account, no breach surface</h3>
-          <p>We hold no user accounts, no email addresses, no payment tokens. There is no Triage user database to breach or subpoena. We structurally cannot see you.</p>
-        </div>
-      </div>
+    <section class="wrap">
+      <h2 class="h2">Technical specifications</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Property</th><th scope="col">Detail</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Vault encryption</th><td class="mono">AES-256-GCM</td></tr>
+          <tr><th scope="row">Data at rest</th><td>Encrypted on device</td></tr>
+          <tr><th scope="row">Processing network calls</th><td>None</td></tr>
+          <tr><th scope="row">Mail connection</th><td>Direct IMAP from your device to your mail provider</td></tr>
+          <tr><th scope="row">Telemetry</th><td>None</td></tr>
+          <tr><th scope="row">AI inference</th><td>On-device</td></tr>
+          <tr><th scope="row">License verification</th><td class="mono">Ed25519, offline</td></tr>
+          <tr><th scope="row">Audit log</th><td>Local, append-only</td></tr>
+        </tbody></table></div>
     </section>
-    <section class="spec-band">
-      <div class="wrap">
-        <p class="eyebrow">Technical specifications</p>
-        <h2 class="h2">Security at a glance.</h2>
-        <table class="spec-table">
-          <thead>
-            <tr>
-              <th>Property</th>
-              <th>Details</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>Vault encryption</td><td>AES-256-GCM, key in device secure enclave</td><td>Enforced</td></tr>
-            <tr><td>Data-at-rest</td><td>All vault content encrypted, never plaintext on disk</td><td>Enforced</td></tr>
-            <tr><td>Network calls (processing)</td><td>Zero — all inference is on-device</td><td>Blocked</td></tr>
-            <tr><td>OAuth scope</td><td>Minimal read/send scopes only; tokens stored encrypted</td><td>Enforced</td></tr>
-            <tr><td>Telemetry</td><td>None — no analytics SDK, no crash reporter</td><td>Disabled</td></tr>
-            <tr><td>AI inference location</td><td>On-device model only</td><td>Local</td></tr>
-            <tr><td>License verification</td><td>Local signature check, no activation server</td><td>Offline</td></tr>
-            <tr><td>Audit log</td><td>Local tamper-evident log, user-exportable</td><td>Always on</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-    <section class="disc-sect">
-      <div class="wrap">
-        <p class="eyebrow">Responsible disclosure</p>
-        <h2 class="h2" style="margin-bottom:1.5rem">Found a vulnerability?</h2>
-        <div class="disc-box">
-          <h3>Reporting security issues</h3>
-          <p>If you discover a security vulnerability in Triage, please disclose it responsibly. Do not open a public GitHub issue for security findings.</p>
-          <p>Email us at <a href="mailto:triageaiinbox@gmail.com">triageaiinbox@gmail.com</a> with a description of the issue, reproduction steps, and any relevant technical details. We will respond within 72 hours and work with you to patch and credit the finding.</p>
-          <p>We do not currently operate a bug bounty program, but we take every report seriously and publicly credit researchers who help us improve Triage's security.</p>
-        </div>
-        <div class="acts">
-          <a href="/download/" class="btn btn-p">Download Triage</a>
-          <a href="/how-it-works/" class="btn btn-g">How it works</a>
-        </div>
+    <section class="band" id="disclosure">
+      <div class="wrap wrap-narrow">
+        <h2 class="h2">Responsible disclosure</h2>
+        <p class="lead">Found a vulnerability? Please report it privately by email rather than publicly. We will acknowledge your report and credit researchers who wish to be credited.</p>
+        <div class="acts"><a class="btn btn-p" data-contact data-subject="Security report" href="/contact/">Report a vulnerability</a></div>
       </div>
     </section>
   </main>
+
   <footer class="site-footer">
-    <div class="ftr wrap">
-      <p>&copy; 2026 Triage AI LLC &mdash; Built in Pueblo, CO.</p>
-      <nav aria-label="Footer">
-        <a href="/privacy/">Privacy</a>
-        <a href="/terms/">Terms</a>
-        <a href="/security/">Security</a>
-      </nav>
+    <div class="ftr">
+      <div class="ftr-top">
+        <div><div class="ftr-brand">TRIAGE</div><p class="ftr-blurb">Private, on-device AI email triage from Triage AI LLC.</p></div>
+        <nav aria-label="Product"><h2>Product</h2><ul><li><a href="/download/">Download</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/security/">Security</a></li></ul></nav>
+        <nav aria-label="Company"><h2>Company</h2><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
+        <nav aria-label="Legal"><h2>Legal</h2><ul><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/terms/">Terms of Service</a></li><li><a href="/eula/">EULA</a></li></ul></nav>
+      </div>
+      <div class="ftr-bot"><span>&copy; 2026 Triage AI LLC. All rights reserved.</span><span>Pueblo, CO</span></div>
     </div>
   </footer>
 </body>

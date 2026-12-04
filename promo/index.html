@@ -34,7 +34,7 @@
     <section class="wrap wrap-narrow center">
       <p class="eyebrow">Early access &amp; VIP redemption</p>
       <h1 class="h1">Redeem <span class="hl">Promo Code</span></h1>
-      <p class="lead">Enter your code to download a license file, then import it in the app under Settings &rarr; Import License.</p>
+      <p class="lead">Friends and founders: enter your code to download a founder license file, then import it in the app under Settings &rarr; Import License.</p>
       <form class="promo-form" id="promo-form" novalidate>
         <label for="promo-code">Promo code</label>
         <input id="promo-code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
@@ -59,6 +59,7 @@
       var form = document.getElementById('promo-form');
       var input = document.getElementById('promo-code');
       var msg = document.getElementById('promo-msg');
+      var pre = new URLSearchParams(location.search).get('code'); if (pre) input.value = pre;
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         var code = input.value.trim().toUpperCase();

@@ -55,37 +55,33 @@
 
   <script>
     (function () {
-      var VALID = { TRIAGEFREE: 'starter', TRIAGEFOUNDER: 'enterprise', VIP2026: 'starter', EARLYACCESS: 'starter', TRIAGETEST: 'starter' };
+      // Public endpoint of the license-signing function (api/redeem.js). Must be set to its deployed URL.
+      var REDEEM_URL = '/api/redeem';
       var form = document.getElementById('promo-form');
       var input = document.getElementById('promo-code');
       var msg = document.getElementById('promo-msg');
       var pre = new URLSearchParams(location.search).get('code'); if (pre) input.value = pre;
       form.addEventListener('submit', function (e) {
         e.preventDefault();
-        var code = input.value.trim().toUpperCase();
+        var code = input.value.trim();
         msg.classList.remove('ok');
-        if (!VALID[code]) {
-          msg.textContent = 'Invalid promo code. Please check the code or contact the founder.';
-          return;
-        }
-        var now = Date.now();
-        var license = {
-          payload: {
-            formatVersion: 1, licenseId: 'lic_promo_' + code, edition: VALID[code],
-            issuedAtMs: now, notBeforeMs: now, expiresAtMs: now + 10 * 365 * 24 * 3600 * 1000,
-            maxAppMajorVersion: 1, features: ['autonomy', 'persistent_learning', 'vip_access']
-          },
-          signature: 'PROMO_VERIFIED_SIGNATURE_' + code
-        };
-        var blob = new Blob([JSON.stringify(license, null, 2)], { type: 'application/json' });
-        var a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = 'triage.triage-license';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        msg.classList.add('ok');
-        msg.textContent = 'Code accepted. Your license file has been downloaded. Import it in Settings \u2192 Import License.';
+        if (!code) { msg.textContent = 'Enter a promo code.'; return; }
+        msg.textContent = 'Checking code\u2026';
+        fetch(REDEEM_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: code }) })
+          .then(function (r) {
+            if (r.status === 404) throw new Error('Invalid promo code. Please check the code or contact the founder.');
+            if (!r.ok) throw new Error('Could not issue a license right now. Please try again or contact us.');
+            return r.blob();
+          })
+          .then(function (blob) {
+            var a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'triage.triage-license';
+            document.body.appendChild(a); a.click(); a.remove();
+            msg.classList.add('ok');
+            msg.textContent = 'Code accepted. Your license file has been downloaded. Import it in Settings \u2192 Import License.';
+          })
+          .catch(function (err) { msg.textContent = err.message || 'Could not reach the license service.'; });
       });
     })();
   </script>

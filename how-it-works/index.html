@@ -1,257 +1,88 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>How Triage Works — Everyday &amp; Sovereign Modes</title>
-  <meta name="description" content="Learn how Triage operates on your device — from streamlined Everyday Assistant triage to full Sovereign Secure Edition with local vault encryption and IMAP sync.">
-  <link rel="stylesheet" href="/styles.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>How it works — Triage AI</title>
+  <meta name="description" content="How Triage AI works: the Everyday and Secure editions, IMAP setup, 2FA, the encrypted vault and the Trust Meter.">
+  <link rel="canonical" href="https://triageai.cc/how-it-works/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <style>
-    :root {
-      --bg: #07090e;
-      --card-bg: rgba(15, 17, 24, 0.85);
-      --card-border: rgba(255, 255, 255, 0.08);
-      --accent: #16D7C5;
-      --accent-glow: rgba(22, 215, 197, 0.25);
-      --text: #f0ede6;
-      --muted: #838a9c;
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Inter', system-ui, sans-serif;
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-
-    canvas#circuit-bg {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    header.nav-header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(7, 9, 14, 0.85);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--card-border);
-      padding: 0.85rem 2rem;
-    }
-    .nav-wrap { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
-    .brand-pill { border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 999px; padding: 0.4rem 1.4rem; font-weight: 900; letter-spacing: 0.18em; font-size: 1rem; color: #fff; text-decoration: none; background: rgba(255, 255, 255, 0.03); }
-    .nav-links { display: flex; gap: 2rem; align-items: center; }
-    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; }
-    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
-    .btn-trial { background: var(--accent); color: #04080e; font-weight: 700; font-size: 0.88rem; border: none; border-radius: 999px; padding: 0.55rem 1.35rem; text-decoration: none; }
-
-    main.page-main { position: relative; z-index: 2; max-width: 1100px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
-    .kicker { font-family: monospace; font-size: 0.75rem; color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.5rem; }
-    .h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 900; color: #fff; line-height: 1.1; margin-bottom: 1rem; }
-    .lead { font-size: 1.1rem; color: var(--muted); max-width: 650px; margin-bottom: 3rem; }
-
-    .modes-explain-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 4rem; }
-    @media (max-width: 768px) { .modes-explain-grid { grid-template-columns: 1fr; } }
-
-    .mode-box { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 2rem; backdrop-filter: blur(12px); }
-    .mode-box h3 { font-size: 1.3rem; font-weight: 800; color: #fff; margin-bottom: 0.5rem; }
-    .mode-box p { font-size: 0.9rem; color: var(--muted); margin-bottom: 1rem; line-height: 1.6; }
-    .mode-box ol { padding-left: 1.25rem; color: rgba(240, 237, 230, 0.85); font-size: 0.88rem; display: flex; flex-direction: column; gap: 0.6rem; }
-
-    .guide-box { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 2rem; margin-top: 3rem; }
-    .guide-table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-family: monospace; font-size: 0.85rem; }
-    .guide-table th { text-align: left; padding: 0.75rem; color: var(--muted); border-bottom: 1px solid var(--card-border); }
-    .guide-table td { padding: 0.75rem; color: var(--accent); border-bottom: 1px solid rgba(255,255,255,0.04); }
-
-    footer { border-top: 1px solid var(--card-border); padding: 2.5rem 1.5rem; text-align: center; font-size: 0.82rem; color: var(--muted); position: relative; z-index: 2; }
-    footer nav { display: flex; gap: 1.5rem; justify-content: center; margin-top: 0.75rem; }
-    footer nav a { color: var(--accent); text-decoration: none; }
-  </style>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/site.js"></script>
 </head>
 <body>
-
-  <canvas id="circuit-bg"></canvas>
-
-  <header class="nav-header">
-    <div class="nav-wrap">
-      <a href="/" class="brand-pill">TRIAGE</a>
-      <nav class="nav-links">
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas id="circuit-bg" aria-hidden="true"></canvas>
+  <header class="site-header">
+    <div class="hdr">
+      <a href="/" class="brand" aria-label="Triage AI home">TRIAGE</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="nav" aria-label="Primary">
         <a href="/#editions">Editions</a>
-        <a href="/how-it-works/" class="active">How it works</a>
+        <a href="/how-it-works/" aria-current="page">How it works</a>
         <a href="/security/">Security</a>
         <a href="/pricing/">Pricing</a>
-        <a href="/download/">Download</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
       </nav>
-      <a href="/download/" class="btn-trial">Start Free Trial</a>
+      <a href="/download/" class="btn btn-p btn-sm">Download</a>
     </div>
   </header>
 
-  <main class="page-main">
-    <span class="kicker">HOW TRIAGE WORKS</span>
-    <h1 class="h1">Intelligence that <span style="color: var(--accent);">earns its trust.</span></h1>
-    <p class="lead">Triage operates 100% on your device. Choose between two distinct operating modes based on your workflow needs.</p>
-
-    <!-- DUAL MODES EXPLANATION -->
-    <div class="modes-explain-grid">
-      <!-- EVERYDAY MODE -->
-      <div class="mode-box">
-        <span class="kicker">STREAMLINED ASSISTANT</span>
-        <h3>Everyday Assistant Mode</h3>
-        <p>Built for zero clutter and effortless everyday inbox triage.</p>
-        <ol>
-          <li>Sign in with your email &amp; password.</li>
-          <li>Enable quick biometric unlock (Fingerprint, Touch ID, or Face ID).</li>
-          <li>Triage automatically organizes incoming notifications and emails locally.</li>
-          <li>Accept or dismiss suggestions in one tap — no clutter, no raw technical menus.</li>
-        </ol>
+  <main id="main">
+    <section class="wrap">
+      <p class="eyebrow">How it works</p>
+      <h1 class="h1">Two editions. <span class="hl">One principle.</span></h1>
+      <p class="lead">Both editions run entirely on your device. Choose the one that fits how you work.</p>
+    </section>
+    <section class="wrap" style="padding-top:0">
+      <div class="mode-grid">
+        <article class="card">
+          <h2 class="h2" style="font-size:22px">Everyday Assistant Edition</h2>
+          <ol>
+            <li>Sign in with your email and password.</li>
+            <li>Enable biometric unlock.</li>
+            <li>Triage organizes your inbox locally.</li>
+            <li>Accept or dismiss each suggestion in one tap.</li>
+          </ol>
+        </article>
+        <article class="card">
+          <h2 class="h2" style="font-size:22px">Sovereign Secure Edition</h2>
+          <ol>
+            <li>Connect your mailbox via IMAP.</li>
+            <li>Verify with 6-digit TOTP two-factor authentication.</li>
+            <li>Create a Master Vault Passphrase (AES-256-GCM).</li>
+            <li>Set bylaws; review the Trust Meter audit and Ed25519 verification.</li>
+          </ol>
+        </article>
       </div>
-
-      <!-- SECURE MODE -->
-      <div class="mode-box" style="border-color: var(--accent);">
-        <span class="kicker" style="color: var(--accent);">SOVEREIGN VAULT</span>
-        <h3>Sovereign Secure Edition</h3>
-        <p>Built for maximum privacy, custom rules, and local master vault protection.</p>
-        <ol>
-          <li>Connect directly to your IMAP mail server (Gmail, Outlook, iCloud, Yahoo).</li>
-          <li>Authenticate with a 6-digit 2FA Authenticator TOTP code.</li>
-          <li>Set a Master Vault Passphrase to encrypt local data with AES-256-GCM.</li>
-          <li>Access complete bylaws, trust audit history, and offline Ed25519 verification.</li>
-        </ol>
-      </div>
-    </div>
-
-    <!-- IMAP CONNECTION GUIDE -->
-    <div class="guide-box">
-      <span class="kicker">LOCAL IMAP SETUP GUIDE</span>
-      <h2 style="color: #fff; font-size: 1.5rem; margin-top: 0.25rem;">Connecting Your Mail Server</h2>
-      <p style="color: var(--muted); font-size: 0.9rem; margin-top: 0.5rem;">For Secure Mode, Triage connects directly from your device to your mail server. Use the server addresses below with an App Password:</p>
-
-      <table class="guide-table">
-        <thead>
-          <tr>
-            <th>Provider</th>
-            <th>IMAP Server Address</th>
-          </tr>
-        </thead>
+    </section>
+    <section class="wrap">
+      <h2 class="h2">IMAP servers</h2>
+      <p class="sect-desc">Use an App Password with your provider where required.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Provider</th><th scope="col">IMAP server</th></tr></thead>
         <tbody>
-          <tr><td style="color: #fff;">Gmail</td><td>imap.gmail.com</td></tr>
-          <tr><td style="color: #fff;">Outlook / Hotmail</td><td>outlook.office365.com</td></tr>
-          <tr><td style="color: #fff;">iCloud Mail</td><td>imap.mail.me.com</td></tr>
-          <tr><td style="color: #fff;">Yahoo Mail</td><td>imap.mail.yahoo.com</td></tr>
-        </tbody>
-      </table>
-    </div>
+          <tr><th scope="row">Gmail</th><td class="mono">imap.gmail.com</td></tr>
+          <tr><th scope="row">Outlook / Hotmail</th><td class="mono">outlook.office365.com</td></tr>
+          <tr><th scope="row">iCloud</th><td class="mono">imap.mail.me.com</td></tr>
+          <tr><th scope="row">Yahoo</th><td class="mono">imap.mail.yahoo.com</td></tr>
+        </tbody></table></div>
+      <div class="acts"><a href="/download/" class="btn btn-p">Download Triage</a><a href="/security/" class="btn btn-g">Security model</a></div>
+    </section>
   </main>
 
-  <footer>
-    <p>&copy; 2026 Triage AI LLC &mdash; Built in Pueblo, CO.</p>
-    <nav>
-      <a href="/privacy/">Privacy</a>
-      <a href="/terms/">Terms</a>
-      <a href="/security/">Security</a>
-      <a href="/pricing/">Pricing</a>
-    </nav>
+  <footer class="site-footer">
+    <div class="ftr">
+      <div class="ftr-top">
+        <div><div class="ftr-brand">TRIAGE</div><p class="ftr-blurb">Private, on-device AI email triage from Triage AI LLC.</p></div>
+        <nav aria-label="Product"><h2>Product</h2><ul><li><a href="/download/">Download</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/security/">Security</a></li><li><a href="/promo/">Redeem promo code</a></li></ul></nav>
+        <nav aria-label="Company"><h2>Company</h2><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
+        <nav aria-label="Legal"><h2>Legal</h2><ul><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/terms/">Terms of Service</a></li><li><a href="/eula/">EULA</a></li></ul></nav>
+      </div>
+      <div class="ftr-bot"><span>&copy; 2026 Triage AI LLC. All rights reserved.</span><span>Pueblo, CO</span></div>
+    </div>
   </footer>
-
-  <script>
-  (function(){
-    const canvas = document.getElementById('circuit-bg');
-    const ctx = canvas.getContext('2d');
-    let W, H, nodes = [], segs = [], particles = [];
-
-    function resize(){ W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
-
-    function init(){
-      resize(); nodes = []; segs = []; particles = [];
-      const gx = 65, gy = 65;
-      const cols = Math.ceil(W / gx) + 1;
-      const rows = Math.ceil(H / gy) + 1;
-
-      for(let r = 0; r < rows; r++){
-        for(let c = 0; c < cols; c++){
-          if(Math.random() < 0.42){
-            nodes.push({ x: c * gx + (Math.random() - 0.5) * 16, y: r * gy + (Math.random() - 0.5) * 16 });
-          }
-        }
-      }
-
-      for(let i = 0; i < nodes.length; i++){
-        for(let j = i + 1; j < nodes.length; j++){
-          const dx = nodes[j].x - nodes[i].x;
-          const dy = nodes[j].y - nodes[i].y;
-          const dist = Math.hypot(dx, dy);
-          if(dist < 130 && Math.random() < 0.35){
-            segs.push({ a: nodes[i], b: nodes[j], mx: nodes[j].x, my: nodes[i].y });
-          }
-        }
-      }
-
-      const particleCount = Math.min(segs.length, 75);
-      for(let k = 0; k < particleCount; k++){
-        const s = segs[Math.floor(Math.random() * segs.length)];
-        particles.push({ seg: s, t: Math.random(), speed: (0.001 + Math.random() * 0.0018) * (Math.random() < 0.5 ? 1 : -1) });
-      }
-    }
-
-    function ptOnSeg(s, t){
-      const l1 = Math.hypot(s.mx - s.a.x, s.my - s.a.y);
-      const l2 = Math.hypot(s.b.x - s.mx, s.b.y - s.my);
-      const tot = l1 + l2 || 1;
-      const d = t * tot;
-      if(d <= l1){ const u = l1 ? d / l1 : 0; return { x: s.a.x + (s.mx - s.a.x) * u, y: s.a.y + (s.my - s.a.y) * u }; }
-      const u = l2 ? (d - l1) / l2 : 0;
-      return { x: s.mx + (s.b.x - s.mx) * u, y: s.my + (s.b.y - s.my) * u };
-    }
-
-    function draw(){
-      ctx.clearRect(0, 0, W, H);
-      ctx.lineWidth = 1;
-
-      segs.forEach(s => {
-        ctx.strokeStyle = 'rgba(22, 215, 197, 0.08)';
-        ctx.beginPath();
-        ctx.moveTo(s.a.x, s.a.y);
-        ctx.lineTo(s.mx, s.my);
-        ctx.lineTo(s.b.x, s.b.y);
-        ctx.stroke();
-      });
-
-      nodes.forEach(n => {
-        ctx.beginPath();
-        ctx.arc(n.x, n.y, 1.8, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(22, 215, 197, 0.25)';
-        ctx.fill();
-      });
-
-      particles.forEach(p => {
-        p.t += p.speed;
-        if(p.t > 1) p.t = 0;
-        if(p.t < 0) p.t = 1;
-        const pt = ptOnSeg(p.seg, p.t);
-        const g = ctx.createRadialGradient(pt.x, pt.y, 0, pt.x, pt.y, 8);
-        g.addColorStop(0, 'rgba(22, 215, 197, 0.95)');
-        g.addColorStop(0.4, 'rgba(22, 215, 197, 0.35)');
-        g.addColorStop(1, 'rgba(22, 215, 197, 0)');
-        ctx.beginPath();
-        ctx.arc(pt.x, pt.y, 8, 0, Math.PI * 2);
-        ctx.fillStyle = g;
-        ctx.fill();
-      });
-
-      requestAnimationFrame(draw);
-    }
-
-    window.addEventListener('resize', init);
-    init();
-    draw();
-  })();
-  </script>
 </body>
 </html>

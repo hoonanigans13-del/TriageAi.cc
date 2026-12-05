@@ -1,285 +1,79 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Download Triage — Everyday &amp; Secure Editions</title>
-  <meta name="description" content="Download Triage Everyday Assistant or Triage Sovereign Secure Edition for Android, Windows, and Linux. Zero-knowledge on-device AI.">
-  <link rel="stylesheet" href="/styles.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Download — Triage AI</title>
+  <meta name="description" content="Download Triage AI for Windows and Android. Linux and iOS are coming soon. Verify downloads with SHA-256 checksums.">
+  <link rel="canonical" href="https://triageai.cc/download/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <style>
-    :root {
-      --bg: #07090e;
-      --card-bg: rgba(15, 17, 24, 0.85);
-      --card-border: rgba(255, 255, 255, 0.08);
-      --accent: #16D7C5;
-      --text: #f0ede6;
-      --muted: #838a9c;
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Inter', system-ui, sans-serif;
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-
-    canvas#circuit-bg {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .dl-hero{padding:5rem 0 3rem;text-align:center;position:relative;z-index:2;}
-    .hero-icon{margin-bottom:1.5rem}
-    .hero-icon img{width:110px;height:110px;border-radius:24px;box-shadow:0 0 60px rgba(22,215,197,.25),0 20px 60px rgba(0,0,0,.5)}
-    .dl-hero .eyebrow{margin-bottom:1rem}
-    .dl-hero .lead{max-width:580px;margin:0 auto 2rem}
-
-    .edition-selection-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 3rem 0; text-align: left; }
-    @media (max-width: 768px) { .edition-selection-grid { grid-template-columns: 1fr; } }
-
-    .edition-card { background: rgba(15, 17, 24, 0.85); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px; padding: 2rem; display: flex; flex-direction: column; position: relative; backdrop-filter: blur(12px); }
-    .edition-card.featured { border-color: #16D7C5; background: rgba(22, 215, 197, 0.05); }
-    .edition-card .kicker { font-family: monospace; font-size: 0.72rem; letter-spacing: 0.15em; color: #16D7C5; text-transform: uppercase; margin-bottom: 0.5rem; }
-    .edition-card h3 { font-size: 1.4rem; font-weight: 800; margin-bottom: 0.5rem; color: #fff; }
-    .edition-card .desc { font-size: 0.88rem; color: var(--muted); margin-bottom: 1.5rem; line-height: 1.5; }
-    .edition-card ul { list-style: none; margin-bottom: 2rem; display: flex; flex-direction: column; gap: 0.5rem; flex: 1; }
-    .edition-card li { font-size: 0.85rem; color: rgba(240, 237, 230, 0.85); display: flex; align-items: center; gap: 0.5rem; }
-    .edition-card li::before { content: '✓'; color: #16D7C5; font-weight: bold; }
-
-    .platform-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:2rem}
-    .platform-card{border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:2rem;background:rgba(15, 17, 24, 0.85);backdrop-filter:blur(12px);text-align:left;display:flex;flex-direction:column}
-    .platform-card.active{border-color:rgba(22,215,197,.4);background:rgba(22,215,197,.04)}
-    .platform-icon{font-size:2rem;margin-bottom:1.25rem}
-    .platform-card h3{font-size:1.05rem;font-weight:700;margin-bottom:.4rem;color:#fff;}
-    .platform-card .sub{font-size:.78rem;font-family:monospace;color:#16D7C5;margin-bottom:.75rem}
-    .platform-card p{font-size:.86rem;color:var(--muted);line-height:1.6;margin-bottom:1.25rem;flex:1}
-    .badge{display:inline-block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:.3em .75em;border-radius:999px;font-weight:600;margin-bottom:1.25rem}
-    .badge-soon{background:rgba(255,255,255,.07);color:rgba(255,255,255,.4)}
-    .badge-avail{background:rgba(22,215,197,.15);color:#16D7C5}
-    .acts{display:flex;gap:1rem;flex-wrap:wrap;margin-top:auto}
-
-    footer { position: relative; z-index: 2; }
-  </style>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/site.js"></script>
 </head>
 <body>
-
-  <canvas id="circuit-bg"></canvas>
-
   <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header" style="position:relative;z-index:100;">
-    <div class="hdr wrap">
-      <a href="/" class="logo" style="display:flex;align-items:center;gap:10px;font-weight:900;text-transform:uppercase;letter-spacing:-0.5px">
-        <img src="/favicon.svg" width="28" height="28" alt="" style="filter: drop-shadow(0 0 5px rgba(22,215,197,0.3))">
-        Triage <span style="color:#B0B0B0">AI</span>
-      </a>
-      <nav class="nav" aria-label="Primary">
+  <canvas id="circuit-bg" aria-hidden="true"></canvas>
+  <header class="site-header">
+    <div class="hdr">
+      <a href="/" class="brand" aria-label="Triage AI home">TRIAGE</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="nav" aria-label="Primary">
+        <a href="/#editions">Editions</a>
         <a href="/how-it-works/">How it works</a>
-        <a href="/about/">About</a>
         <a href="/security/">Security</a>
         <a href="/pricing/">Pricing</a>
-        <a href="mailto:triageaiinbox@gmail.com" class="btn-nav">Contact</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
       </nav>
+      <a href="/download/" class="btn btn-p btn-sm" aria-current="page">Download</a>
     </div>
   </header>
 
-  <main id="main" style="position:relative;z-index:2;">
-    <section class="dl-hero">
-      <div class="wrap">
-        <div class="hero-icon">
-          <img src="/favicon.svg" alt="Triage app icon" width="110" height="110">
-        </div>
-        <p class="eyebrow">Download Triage</p>
-        <h1 class="h1">Choose Your <em style="font-style:normal;color:#16D7C5">Triage Edition.</em></h1>
-        <p class="lead">Pick the Everyday Assistant for simple zero-clutter triage, or the Sovereign Secure Edition for local encrypted vault storage and IMAP sync.</p>
-
-        <!-- DUAL EDITION SELECTION GRID -->
-        <div class="edition-selection-grid">
-          <!-- EVERYDAY EDITION -->
-          <div class="edition-card">
-            <span class="kicker">LIGHTWEIGHT &amp; STREAMLINED</span>
-            <h3>Triage Everyday Assistant</h3>
-            <p class="desc">Minimal clutter, fast daily triage. Simple Email &amp; Password sign in with quick Touch/Face ID biometric unlock.</p>
-            <ul>
-              <li>Zero clutter interface</li>
-              <li>Email &amp; Password account link</li>
-              <li>Fingerprint / Touch ID / Face ID unlock</li>
-              <li>Local notification assistant</li>
-              <li>Windows · Android · Linux · iOS</li>
-            </ul>
-            <div class="acts">
-              <a href="/downloads/Triage-v0.1.7.apk" class="btn btn-p">Download Everyday APK</a>
-              <a href="/downloads/Triage-v0.1.7-Setup.exe" class="btn btn-g">Windows Setup</a>
-            </div>
-          </div>
-
-          <!-- SOVEREIGN SECURE EDITION -->
-          <div class="edition-card featured">
-            <span class="kicker" style="color:#16D7C5">SOVEREIGN &amp; ENCRYPTED</span>
-            <h3>Triage Sovereign Secure Edition</h3>
-            <p class="desc">Maximum privacy &amp; local control. Direct local IMAP mail server sync, 2FA Authenticator TOTP, and master passphrase encrypted vault.</p>
-            <ul>
-              <li>Full sovereign security suite</li>
-              <li>Direct local IMAP mail server sync</li>
-              <li>2FA Authenticator app TOTP protection</li>
-              <li>AES-256 local encrypted vault</li>
-              <li>Bylaws, trust audit, &amp; security verification</li>
-            </ul>
-            <div class="acts">
-              <a href="/downloads/Triage-v0.1.7.apk" class="btn btn-p">Download Secure APK</a>
-              <a href="/downloads/Triage-v0.1.7-Setup.exe" class="btn btn-g">Windows Setup</a>
-            </div>
-          </div>
-        </div>
-      </div>
+  <main id="main">
+    <section class="wrap">
+      <p class="eyebrow">Download</p>
+      <h1 class="h1">Get <span class="hl">Triage.</span></h1>
+      <p class="lead">Version 0.1.7. Both editions run locally on your device. Verify your download against the SHA-256 checksums below.</p>
     </section>
-
-    <hr class="divider">
-
-    <section class="wrap" style="padding:4rem 0">
-      <p class="eyebrow">Platform installers</p>
-      <h2 class="h2">All supported platforms.</h2>
-      <div class="platform-grid">
-        <div class="platform-card active">
-          <div class="platform-icon">&#x1F916;</div>
-          <h3>Android</h3>
-          <div class="sub">v0.1.7 &mdash; Universal APK</div>
-          <p>Signed release APK supporting Android 8.0+. On-device vault, email triage, and notification engine.</p>
-          <span class="badge badge-avail">Available now</span>
-          <div class="acts">
-            <a href="/downloads/Triage-v0.1.7.apk" class="btn btn-p">Download Android APK</a>
-          </div>
-        </div>
-        <div class="platform-card active">
-          <div class="platform-icon">&#x1FA9F;</div>
-          <h3>Windows</h3>
-          <div class="sub">v0.1.7 &mdash; x64 Installer</div>
-          <p>Native x64 installer for Windows 10 &amp; 11. Full desktop integration with tray agent and local vault.</p>
-          <span class="badge badge-avail">Available now</span>
-          <div class="acts">
-            <a href="/downloads/Triage-v0.1.7-Setup.exe" class="btn btn-p">Download Windows Setup</a>
-          </div>
-        </div>
-        <div class="platform-card">
-          <div class="platform-icon">&#x1F34E;</div>
-          <h3>iOS</h3>
-          <div class="sub">In development</div>
-          <p>Bringing zero-knowledge AI to iPhone with identical on-device privacy guarantees.</p>
-          <span class="badge badge-soon">Coming soon</span>
-        </div>
+    <section class="wrap" style="padding-top:0">
+      <div class="card-grid">
+        <article class="card">
+          <h2>Android</h2>
+          <p>Android 8.0 or later &middot; APK &middot; 34.5 MB</p>
+          <p class="note">SHA-256:<br><span class="mono" style="word-break:break-all">276E7653BA78FA4C2D6B5BE40AC280B4FC1C386CB07E1F785BC9CB83CA3BDD73</span></p>
+          <div class="acts"><a class="btn btn-p" href="/downloads/Triage-v0.1.7.apk" download>Download APK</a></div>
+        </article>
+        <article class="card">
+          <h2>Windows</h2>
+          <p>Windows installer (.exe) &middot; 1.6 MB</p>
+          <p class="note">SHA-256:<br><span class="mono" style="word-break:break-all">4F97C0D765654D636C2D95E5D57BD5FC270D8617420013F01D3498F2570DA756</span></p>
+          <div class="acts"><a class="btn btn-p" href="/downloads/Triage-v0.1.7-Setup.exe" download>Download for Windows</a></div>
+        </article>
+        <article class="card">
+          <h2>Linux <span class="tag">Coming soon</span></h2>
+          <p>.deb, .rpm and .AppImage packages are in preparation.</p>
+          <div class="acts"><a class="btn btn-g" aria-disabled="true" role="link" href="#" tabindex="-1">Coming soon</a></div>
+        </article>
+        <article class="card">
+          <h2>iOS <span class="tag">Coming soon</span></h2>
+          <p>An iOS version is planned.</p>
+        </article>
       </div>
+      <p class="note">To verify on Windows, run <code>Get-FileHash &lt;file&gt; -Algorithm SHA256</code> in PowerShell and compare the result. Have a founder code? <a href="/promo/">Redeem it here</a>. Need help? <a href="/contact/">Contact us</a>.</p>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="ftr wrap">
-      <p>&copy; 2026 Triage AI LLC &mdash; Built in Pueblo, CO.</p>
-      <nav aria-label="Footer">
-        <a href="/privacy/">Privacy</a>
-        <a href="/terms/">Terms</a>
-        <a href="/security/">Security</a>
-      </nav>
+    <div class="ftr">
+      <div class="ftr-top">
+        <div><div class="ftr-brand">TRIAGE</div><p class="ftr-blurb">Private, on-device AI email triage from Triage AI LLC.</p></div>
+        <nav aria-label="Product"><h2>Product</h2><ul><li><a href="/download/">Download</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/security/">Security</a></li><li><a href="/promo/">Redeem promo code</a></li></ul></nav>
+        <nav aria-label="Company"><h2>Company</h2><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
+        <nav aria-label="Legal"><h2>Legal</h2><ul><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/terms/">Terms of Service</a></li><li><a href="/eula/">EULA</a></li></ul></nav>
+      </div>
+      <div class="ftr-bot"><span>&copy; 2026 Triage AI LLC. All rights reserved.</span><span>Pueblo, CO</span></div>
     </div>
   </footer>
-
-  <script>
-  (function(){
-    const canvas = document.getElementById('circuit-bg');
-    const ctx = canvas.getContext('2d');
-    let W, H, nodes = [], segs = [], particles = [];
-
-    function resize(){ W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
-
-    function init(){
-      resize(); nodes = []; segs = []; particles = [];
-      const gx = 65, gy = 65;
-      const cols = Math.ceil(W / gx) + 1;
-      const rows = Math.ceil(H / gy) + 1;
-
-      for(let r = 0; r < rows; r++){
-        for(let c = 0; c < cols; c++){
-          if(Math.random() < 0.42){
-            nodes.push({ x: c * gx + (Math.random() - 0.5) * 16, y: r * gy + (Math.random() - 0.5) * 16 });
-          }
-        }
-      }
-
-      for(let i = 0; i < nodes.length; i++){
-        for(let j = i + 1; j < nodes.length; j++){
-          const dx = nodes[j].x - nodes[i].x;
-          const dy = nodes[j].y - nodes[i].y;
-          const dist = Math.hypot(dx, dy);
-          if(dist < 130 && Math.random() < 0.35){
-            segs.push({ a: nodes[i], b: nodes[j], mx: nodes[j].x, my: nodes[i].y });
-          }
-        }
-      }
-
-      const particleCount = Math.min(segs.length, 75);
-      for(let k = 0; k < particleCount; k++){
-        const s = segs[Math.floor(Math.random() * segs.length)];
-        particles.push({ seg: s, t: Math.random(), speed: (0.001 + Math.random() * 0.0018) * (Math.random() < 0.5 ? 1 : -1) });
-      }
-    }
-
-    function ptOnSeg(s, t){
-      const l1 = Math.hypot(s.mx - s.a.x, s.my - s.a.y);
-      const l2 = Math.hypot(s.b.x - s.mx, s.b.y - s.my);
-      const tot = l1 + l2 || 1;
-      const d = t * tot;
-      if(d <= l1){ const u = l1 ? d / l1 : 0; return { x: s.a.x + (s.mx - s.a.x) * u, y: s.a.y + (s.my - s.a.y) * u }; }
-      const u = l2 ? (d - l1) / l2 : 0;
-      return { x: s.mx + (s.b.x - s.mx) * u, y: s.my + (s.b.y - s.my) * u };
-    }
-
-    function draw(){
-      ctx.clearRect(0, 0, W, H);
-      ctx.lineWidth = 1;
-
-      segs.forEach(s => {
-        ctx.strokeStyle = 'rgba(22, 215, 197, 0.08)';
-        ctx.beginPath();
-        ctx.moveTo(s.a.x, s.a.y);
-        ctx.lineTo(s.mx, s.my);
-        ctx.lineTo(s.b.x, s.b.y);
-        ctx.stroke();
-      });
-
-      nodes.forEach(n => {
-        ctx.beginPath();
-        ctx.arc(n.x, n.y, 1.8, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(22, 215, 197, 0.25)';
-        ctx.fill();
-      });
-
-      particles.forEach(p => {
-        p.t += p.speed;
-        if(p.t > 1) p.t = 0;
-        if(p.t < 0) p.t = 1;
-        const pt = ptOnSeg(p.seg, p.t);
-        const g = ctx.createRadialGradient(pt.x, pt.y, 0, pt.x, pt.y, 8);
-        g.addColorStop(0, 'rgba(22, 215, 197, 0.95)');
-        g.addColorStop(0.4, 'rgba(22, 215, 197, 0.35)');
-        g.addColorStop(1, 'rgba(22, 215, 197, 0)');
-        ctx.beginPath();
-        ctx.arc(pt.x, pt.y, 8, 0, Math.PI * 2);
-        ctx.fillStyle = g;
-        ctx.fill();
-      });
-
-      requestAnimationFrame(draw);
-    }
-
-    window.addEventListener('resize', init);
-    init();
-    draw();
-  })();
-  </script>
 </body>
 </html>

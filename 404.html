@@ -1,38 +1,45 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>404 — Triage AI</title>
-<link rel="stylesheet" href="/styles.css">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Page not found — Triage AI</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/site.js"></script>
 </head>
 <body>
-<header class="site-header">
-  <div class="hdr">
-    <a href="/" class="logo">Triage<span>AI</span></a>
-    <nav class="nav">
-      <a href="/how-it-works/">How It Works</a>
-      <a href="/about/">About</a>
-      <a href="/security/">Security</a>
-      <a href="mailto:contact@triageai.cc" class="btn-nav">Contact</a>
-    </nav>
-  </div>
-</header>
-<main>
-  <div class="nf">
-    <div class="nf-inner">
-      <div class="nf-code"><span>4</span>0<span>4</span></div>
-      <h1>Page not found</h1>
-      <p>This record does not exist in the ledger.</p>
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas id="circuit-bg" aria-hidden="true"></canvas>
+  <header class="site-header">
+    <div class="hdr">
+      <a href="/" class="brand" aria-label="Triage AI home">TRIAGE</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="nav" aria-label="Primary">
+        <a href="/#editions">Editions</a>
+        <a href="/how-it-works/">How it works</a>
+        <a href="/security/">Security</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+      <a href="/download/" class="btn btn-p btn-sm">Download</a>
+    </div>
+  </header>
+  <main id="main" class="nf">
+    <div>
+      <div class="nf-code" aria-hidden="true">404</div>
+      <h1 class="h2">Page not found</h1>
+      <p>The page you requested doesn't exist or has moved.</p>
       <a href="/" class="btn btn-p">Return home</a>
     </div>
-  </div>
-</main>
-<footer class="site-footer">
-  <div class="ftr">
-    <div class="ftr-bot"><span class="ftr-copy">&copy; 2026 Triage AI. All rights reserved.</span><span class="ftr-status"><span class="dot"></span>Ledger operational</span></div>
-  </div>
-</footer>
+  </main>
+  <footer class="site-footer">
+    <div class="ftr">
+      <div class="ftr-bot"><span>&copy; 2026 Triage AI LLC. All rights reserved.</span><span><a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/eula/">EULA</a></span></div>
+    </div>
+  </footer>
 </body>
 </html>

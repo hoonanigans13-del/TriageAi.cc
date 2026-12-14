@@ -2,223 +2,90 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Privacy Policy — Triage AI Zero-Knowledge Model</title>
-  <meta name="description" content="Triage AI Privacy Policy: Zero data collection, on-device AES-256 encryption, zero cloud telemetry, and zero behavioral tracking.">
-  <link rel="stylesheet" href="/styles.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Privacy Policy — Triage AI</title>
+  <meta name="description" content="Triage AI Privacy Policy: zero data collection, on-device processing, no telemetry, and an encrypted local vault.">
+  <link rel="canonical" href="https://triageai.cc/privacy/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <style>
-    :root {
-      --bg: #07090e;
-      --card-bg: rgba(15, 17, 24, 0.85);
-      --card-border: rgba(255, 255, 255, 0.08);
-      --accent: #16D7C5;
-      --text: #f0ede6;
-      --muted: #838a9c;
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Inter', system-ui, sans-serif;
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-
-    canvas#circuit-bg {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    header.nav-header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(7, 9, 14, 0.85);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--card-border);
-      padding: 0.85rem 2rem;
-    }
-    .nav-wrap { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
-    .brand-pill { border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 999px; padding: 0.4rem 1.4rem; font-weight: 900; letter-spacing: 0.18em; font-size: 1rem; color: #fff; text-decoration: none; background: rgba(255, 255, 255, 0.03); }
-    .nav-links { display: flex; gap: 2rem; align-items: center; }
-    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; }
-    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
-    .btn-trial { background: var(--accent); color: #04080e; font-weight: 700; font-size: 0.88rem; border: none; border-radius: 999px; padding: 0.55rem 1.35rem; text-decoration: none; }
-
-    main.page-main { position: relative; z-index: 2; max-width: 960px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
-    .kicker { font-family: monospace; font-size: 0.75rem; color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.5rem; }
-    .h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 900; color: #fff; line-height: 1.1; margin-bottom: 0.5rem; }
-    .meta { font-family: monospace; font-size: 0.82rem; color: var(--muted); margin-bottom: 3rem; }
-
-    .legal-box { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 2.5rem; backdrop-filter: blur(12px); }
-    .legal-box h2 { font-size: 1.35rem; font-weight: 800; color: #fff; margin: 2rem 0 0.75rem 0; padding-top: 1.5rem; border-top: 1px solid var(--card-border); }
-    .legal-box h2:first-of-type { border-top: none; padding-top: 0; margin-top: 0; }
-    .legal-box p, .legal-box li { font-size: 0.92rem; color: rgba(240, 237, 230, 0.85); line-height: 1.7; margin-bottom: 1rem; }
-    .legal-box ul { padding-left: 1.25rem; margin-bottom: 1rem; }
-    .legal-box a { color: var(--accent); text-decoration: underline; }
-
-    footer { border-top: 1px solid var(--card-border); padding: 2.5rem 1.5rem; text-align: center; font-size: 0.82rem; color: var(--muted); position: relative; z-index: 2; }
-    footer nav { display: flex; gap: 1.5rem; justify-content: center; margin-top: 0.75rem; }
-    footer nav a { color: var(--accent); text-decoration: none; }
-  </style>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/site.js"></script>
 </head>
 <body>
-
-  <canvas id="circuit-bg"></canvas>
-
-  <header class="nav-header">
-    <div class="nav-wrap">
-      <a href="/" class="brand-pill">TRIAGE</a>
-      <nav class="nav-links">
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas id="circuit-bg" aria-hidden="true"></canvas>
+  <header class="site-header">
+    <div class="hdr">
+      <a href="/" class="brand" aria-label="Triage AI home">TRIAGE</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="nav" aria-label="Primary">
         <a href="/#editions">Editions</a>
         <a href="/how-it-works/">How it works</a>
         <a href="/security/">Security</a>
         <a href="/pricing/">Pricing</a>
-        <a href="/download/">Download</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
       </nav>
-      <a href="/download/" class="btn-trial">Start Free Trial</a>
+      <a href="/download/" class="btn btn-p btn-sm">Download</a>
     </div>
   </header>
 
-  <main class="page-main">
-    <span class="kicker">ZERO-KNOWLEDGE PRIVACY</span>
-    <h1 class="h1">Privacy Policy</h1>
-    <p class="meta">Last updated: October 2026 &bull; Triage AI LLC</p>
-
-    <div class="legal-box">
-      <h2>1. The Zero-Knowledge Core Principle</h2>
-      <p>Triage AI LLC is built on a single non-negotiable architecture: <strong>your data never leaves your device.</strong> Whether you use the Everyday Assistant Edition or the Sovereign Secure Edition, all email triage, learning models, vaults, and decision logs operate 100% locally on your hardware.</p>
-
-      <h2>2. Information Collection &amp; Non-Tracking</h2>
-      <p>We do not collect, transmit, store, or sell your personal data. Specifically:</p>
+  <main id="main" class="legal-wrap">
+    <aside class="toc" aria-label="On this page">
+      <p>On this page</p>
       <ul>
-        <li><strong>No Telemetry:</strong> The Triage application contains zero usage tracking, analytics SDKs, or crash reporters.</li>
-        <li><strong>No Cloud AI:</strong> All artificial intelligence inference runs locally using on-device models. Prompts and email content are never transmitted to cloud API providers.</li>
-        <li><strong>No Central Database:</strong> There is no Triage user account database to breach, subpoena, or leak.</li>
+        <li><a href="#principle">1. Core principle</a></li>
+        <li><a href="#collection">2. What we don't collect</a></li>
+        <li><a href="#website">3. This website</a></li>
+        <li><a href="#payments">4. Licensing &amp; payments</a></li>
+        <li><a href="#storage">5. Local storage</a></li>
+        <li><a href="#changes">6. Changes</a></li>
+        <li><a href="#contact">7. Contact</a></li>
+      </ul>
+    </aside>
+    <article class="legal">
+      <h1>Privacy Policy</h1>
+      <p class="meta">Last updated: December 4, 2026 &middot; Triage AI LLC</p>
+
+      <h2 id="principle">1. The core principle</h2>
+      <p>Triage AI LLC builds Triage on one architecture: <strong>your data stays on your device.</strong> Whether you use the Everyday Assistant Edition or the Sovereign Secure Edition, email triage, learning models, vaults and decision logs run locally on your hardware.</p>
+
+      <h2 id="collection">2. What we don't collect</h2>
+      <p>We do not collect, transmit, store or sell your personal data through the Triage application. Specifically:</p>
+      <ul>
+        <li><strong>No telemetry:</strong> the app contains no usage tracking, analytics SDKs or crash reporters.</li>
+        <li><strong>No cloud AI:</strong> AI inference runs on-device. Prompts and email content are not sent to cloud AI providers.</li>
+        <li><strong>No user database:</strong> there is no Triage user-account database. In the Secure Edition the app connects directly from your device to your own mail server.</li>
       </ul>
 
-      <h2>3. Website Request Logs</h2>
-      <p>When you visit <code>triageai.cc</code>, standard operational web server logs (IP address, user agent, requested path, timestamp) are generated by hosting infrastructure for DDoS mitigation and operational security. These logs are purged automatically after 90 days.</p>
+      <h2 id="website">3. This website</h2>
+      <p>triageai.cc is a static website hosted on GitHub Pages. We do not run analytics, advertising or tracking scripts, we do not set cookies, and the site loads no third-party fonts. Our pages contain no forms; contacting us is by email only.</p>
+      <p>The Pricing page loads Paddle's checkout script from Paddle's servers so that you can purchase a plan. Like any web host, our hosting provider may process standard request data (such as IP address, user agent and requested page) under its own privacy statement. We do not have access to those logs.</p>
 
-      <h2>4. Licensing &amp; Payment Data</h2>
-      <p>Payment processing for premium editions is handled securely by Paddle.com (our Merchant of Record). Paddle processes your transaction data in accordance with their privacy policy. Triage receives only cryptographic notification of completed purchases to issue your signed <code>.triage-license</code> file.</p>
+      <h2 id="payments">4. Licensing &amp; payments</h2>
+      <p>Payments are processed by Paddle.com, our Merchant of Record, under <a href="https://www.paddle.com/legal/privacy" rel="noopener">Paddle's privacy policy</a>. Triage AI LLC receives only the purchase information needed to issue your signed <code>.triage-license</code> file, which is delivered by email to Secure Edition customers at the address you provide at checkout. License verification happens on your device. If you redeem a promo code, the code you type is sent to our license-signing service to issue your license file; nothing else is sent.</p>
 
-      <h2>5. Local Storage &amp; AES-256 Vault Encryption</h2>
-      <p>In Secure User Mode, all local databases, email cache, and audit history are encrypted using AES-256-GCM. The encryption key is protected by your local device hardware enclave and master passphrase. Only you hold this passphrase.</p>
+      <h2 id="storage">5. Local storage &amp; vault encryption</h2>
+      <p>In the Secure Edition, local databases, email cache and audit history are encrypted with AES-256-GCM. The encryption key is protected by your device and your master passphrase. Only you hold the passphrase, so we cannot recover it for you.</p>
 
-      <h2>6. Contact &amp; Privacy Inquiries</h2>
-      <p>If you have any questions regarding privacy or data sovereignty, contact us at: <a href="mailto:contact@triageai.cc">contact@triageai.cc</a></p>
-    </div>
+      <h2 id="changes">6. Changes to this policy</h2>
+      <p>If we change this policy, we will update the date above and publish the new version at this address.</p>
+
+      <h2 id="contact">7. Contact</h2>
+      <p>Questions about privacy? Email us: <a data-contact data-show data-subject="Privacy question" href="/contact/">our contact page</a>. See also our <a href="/terms/">Terms of Service</a> and <a href="/eula/">EULA</a>.</p>
+    </article>
   </main>
 
-  <footer>
-    <p>&copy; 2026 Triage AI LLC &mdash; Built in Pueblo, CO.</p>
-    <nav>
-      <a href="/privacy/" style="color:#fff;">Privacy</a>
-      <a href="/terms/">Terms</a>
-      <a href="/security/">Security</a>
-      <a href="/pricing/">Pricing</a>
-    </nav>
+  <footer class="site-footer">
+    <div class="ftr">
+      <div class="ftr-top">
+        <div><div class="ftr-brand">TRIAGE</div><p class="ftr-blurb">Private, on-device AI email triage from Triage AI LLC.</p></div>
+        <nav aria-label="Product"><h2>Product</h2><ul><li><a href="/download/">Download</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/security/">Security</a></li><li><a href="/promo/">Redeem promo code</a></li></ul></nav>
+        <nav aria-label="Company"><h2>Company</h2><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
+        <nav aria-label="Legal"><h2>Legal</h2><ul><li><a href="/privacy/" aria-current="page">Privacy Policy</a></li><li><a href="/terms/">Terms of Service</a></li><li><a href="/eula/">EULA</a></li></ul></nav>
+      </div>
+      <div class="ftr-bot"><span>&copy; 2026 Triage AI LLC. All rights reserved.</span><span>Pueblo, CO</span></div>
+    </div>
   </footer>
-
-  <script>
-  (function(){
-    const canvas = document.getElementById('circuit-bg');
-    const ctx = canvas.getContext('2d');
-    let W, H, nodes = [], segs = [], particles = [];
-
-    function resize(){ W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
-
-    function init(){
-      resize(); nodes = []; segs = []; particles = [];
-      const gx = 65, gy = 65;
-      const cols = Math.ceil(W / gx) + 1;
-      const rows = Math.ceil(H / gy) + 1;
-
-      for(let r = 0; r < rows; r++){
-        for(let c = 0; c < cols; c++){
-          if(Math.random() < 0.42){
-            nodes.push({ x: c * gx + (Math.random() - 0.5) * 16, y: r * gy + (Math.random() - 0.5) * 16 });
-          }
-        }
-      }
-
-      for(let i = 0; i < nodes.length; i++){
-        for(let j = i + 1; j < nodes.length; j++){
-          const dx = nodes[j].x - nodes[i].x;
-          const dy = nodes[j].y - nodes[i].y;
-          const dist = Math.hypot(dx, dy);
-          if(dist < 130 && Math.random() < 0.35){
-            segs.push({ a: nodes[i], b: nodes[j], mx: nodes[j].x, my: nodes[i].y });
-          }
-        }
-      }
-
-      const particleCount = Math.min(segs.length, 75);
-      for(let k = 0; k < particleCount; k++){
-        const s = segs[Math.floor(Math.random() * segs.length)];
-        particles.push({ seg: s, t: Math.random(), speed: (0.001 + Math.random() * 0.0018) * (Math.random() < 0.5 ? 1 : -1) });
-      }
-    }
-
-    function ptOnSeg(s, t){
-      const l1 = Math.hypot(s.mx - s.a.x, s.my - s.a.y);
-      const l2 = Math.hypot(s.b.x - s.mx, s.b.y - s.my);
-      const tot = l1 + l2 || 1;
-      const d = t * tot;
-      if(d <= l1){ const u = l1 ? d / l1 : 0; return { x: s.a.x + (s.mx - s.a.x) * u, y: s.a.y + (s.my - s.a.y) * u }; }
-      const u = l2 ? (d - l1) / l2 : 0;
-      return { x: s.mx + (s.b.x - s.mx) * u, y: s.my + (s.b.y - s.my) * u };
-    }
-
-    function draw(){
-      ctx.clearRect(0, 0, W, H);
-      ctx.lineWidth = 1;
-
-      segs.forEach(s => {
-        ctx.strokeStyle = 'rgba(22, 215, 197, 0.08)';
-        ctx.beginPath();
-        ctx.moveTo(s.a.x, s.a.y);
-        ctx.lineTo(s.mx, s.my);
-        ctx.lineTo(s.b.x, s.b.y);
-        ctx.stroke();
-      });
-
-      nodes.forEach(n => {
-        ctx.beginPath();
-        ctx.arc(n.x, n.y, 1.8, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(22, 215, 197, 0.25)';
-        ctx.fill();
-      });
-
-      particles.forEach(p => {
-        p.t += p.speed;
-        if(p.t > 1) p.t = 0;
-        if(p.t < 0) p.t = 1;
-        const pt = ptOnSeg(p.seg, p.t);
-        const g = ctx.createRadialGradient(pt.x, pt.y, 0, pt.x, pt.y, 8);
-        g.addColorStop(0, 'rgba(22, 215, 197, 0.95)');
-        g.addColorStop(0.4, 'rgba(22, 215, 197, 0.35)');
-        g.addColorStop(1, 'rgba(22, 215, 197, 0)');
-        ctx.beginPath();
-        ctx.arc(pt.x, pt.y, 8, 0, Math.PI * 2);
-        ctx.fillStyle = g;
-        ctx.fill();
-      });
-
-      requestAnimationFrame(draw);
-    }
-
-    window.addEventListener('resize', init);
-    init();
-    draw();
-  })();
-  </script>
 </body>
 </html>

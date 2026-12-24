@@ -42,8 +42,9 @@
       </form>
       <p id="promo-msg" class="status" role="status" aria-live="polite"></p>
       <ul class="note" style="list-style:none;padding:0">
-        <li>Pro features unlocked</li><li>Zero-knowledge vault</li><li>Audit ledger</li><li>Lifetime access</li>
+        <li>Pro features unlocked</li><li>Encrypted local vault (Secure Edition)</li><li>Lifetime access</li>
       </ul>
+      <p class="note">Automatic redemption depends on a license-signing service that is not hosted on this static site. If redemption fails, <a data-contact data-subject="Promo code" href="/contact/">contact us</a> and we will email your license file.</p>
     </section>
   </main>
 
@@ -69,7 +70,7 @@
         msg.textContent = 'Checking code\u2026';
         fetch(REDEEM_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: code }) })
           .then(function (r) {
-            if (r.status === 404) throw new Error('Invalid promo code. Please check the code or contact the founder.');
+            if (r.status === 404) throw new Error('That code was not recognized, or automatic redemption is not available yet. Please contact us and we will send your license file by email.');
             if (!r.ok) throw new Error('Could not issue a license right now. Please try again or contact us.');
             return r.blob();
           })

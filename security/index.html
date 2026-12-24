@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <title>Security — Triage AI</title>
-  <meta name="description" content="Triage AI security model: encrypted local vault, on-device inference, local audit log, offline license verification and no user accounts.">
+  <meta name="description" content="Triage AI security model: encrypted local vault, zero-network Secure Edition, on-device inference, offline license verification and no user accounts.">
   <link rel="canonical" href="https://triageai.cc/security/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/styles.css">
@@ -34,7 +34,7 @@
     <section class="wrap">
       <p class="eyebrow">Security</p>
       <h1 class="h1">No cloud. <span class="hl">No exceptions.</span></h1>
-      <p class="lead">Triage AI is a trust-first company. The user maintains complete control: your mail, your vault and your decisions stay on your device, so there is nothing of yours for us to protect on our side.</p>
+      <p class="lead">Triage AI is a trust-first company. The user maintains complete control: your data, your vault and your decisions stay on your device, so there is nothing of yours for us to protect on our side.</p>
     </section>
     <section class="wrap" style="padding-top:0">
       <h2 class="h2">You stay in control, always</h2>
@@ -43,21 +43,21 @@
     <section class="wrap" id="principles">
       <h2 class="h2">Security and governance principles</h2>
       <div class="card-grid">
-        <article class="card"><h3>Zero-knowledge, data sovereignty</h3><p>No server-side storage of your data, no vendor-side model training and no telemetry. Messages and memory stay on your device, in your custody.</p></article>
-        <article class="card"><h3>Least-privilege isolation</h3><p>Each connected data source is isolated, so nothing is accessed across sources without your explicit consent. Per-update API key distribution keeps execution local.</p></article>
-        <article class="card"><h3>Your rules, in plain language</h3><p>Write your own rules in natural language. Triage checks autonomous actions against them, with a clear priority order when rules conflict.</p></article>
-        <article class="card"><h3>Verifiable auditing and consent</h3><p>Human-readable permission cards for data access and external actions, and a local audit trail that supports compliance review without sending records to any cloud.</p></article>
-        <article class="card"><h3>Egress control</h3><p>Outbound connections are limited to what you configure, such as your mail server, to guard against unauthorized data exfiltration.</p></article>
+        <article class="card"><h3>Zero-knowledge, data sovereignty</h3><p>No server-side storage of your data, no vendor-side model training and no telemetry. Your data stays on your device, in your custody.</p></article>
+        <article class="card"><h3>Explicit authorization</h3><p>The Everyday Edition accesses Google APIs (Gmail, Calendar, Contacts) only after you authorize them. The Secure Edition reads only on-device data already on your phone.</p></article>
+        <article class="card"><h3>You stay in control</h3><p>You decide what Triage may do, and you can switch autonomous mode on or off at any time.</p></article>
+        <article class="card"><h3>Local audit trail</h3><p>Decisions are recorded in a log stored on your device, never sent to a cloud.</p></article>
+        <article class="card"><h3>Egress control</h3><p>The Secure Edition has no INTERNET permission, so it cannot send data off the device.</p></article>
       </div>
     </section>
     <section class="wrap" style="padding-top:0">
       <div class="card-grid">
-        <article class="card"><h3>AES-256 vault</h3><p>The Secure Edition encrypts its local database, email cache and audit history with AES-256-GCM, protected by your master passphrase.</p></article>
-        <article class="card"><h3>No network calls for processing</h3><p>Triage does not send your email content to Triage AI servers or to cloud AI providers.</p></article>
+        <article class="card"><h3>Encrypted Local Vault</h3><p>Local notes and secrets are stored in Room with SQLCipher. The key is wrapped by the Android Keystore and unlocked with biometrics or a local PIN.</p></article>
+        <article class="card"><h3>No network calls for processing</h3><p>The Secure Edition makes no network calls at all. The Everyday Edition contacts Google only after you authorize it.</p></article>
         <article class="card"><h3>On-device inference</h3><p>AI models run locally on your hardware.</p></article>
         <article class="card"><h3>Local audit log</h3><p>Every autonomous action is recorded in a tamper-evident log stored on your device.</p></article>
         <article class="card"><h3>Offline license</h3><p>Licenses are signed <code>.triage-license</code> files verified on-device with Ed25519. No activation server.</p></article>
-        <article class="card"><h3>No account or breach surface</h3><p>We operate no user-account database. The app connects directly from your device to your mail server over IMAP.</p></article>
+        <article class="card"><h3>No account or breach surface</h3><p>We operate no user-account database. The Secure Edition has no INTERNET permission.</p></article>
       </div>
     </section>
     <section class="wrap">
@@ -65,12 +65,12 @@
       <div class="table-wrap"><table>
         <thead><tr><th scope="col">Property</th><th scope="col">Detail</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Vault encryption</th><td class="mono">AES-256-GCM</td></tr>
+          <tr><th scope="row">Vault encryption</th><td>Room + SQLCipher, Android Keystore-wrapped key</td></tr>
           <tr><th scope="row">Data at rest</th><td>Encrypted on device</td></tr>
           <tr><th scope="row">Processing network calls</th><td>None</td></tr>
-          <tr><th scope="row">Mail connection</th><td>Direct IMAP from your device to your mail provider</td></tr>
+          <tr><th scope="row">Network (Secure Edition)</th><td>None; no INTERNET permission</td></tr>
           <tr><th scope="row">Telemetry</th><td>None</td></tr>
-          <tr><th scope="row">AI inference</th><td>On-device</td></tr>
+          <tr><th scope="row">AI inference</th><td>On-device; optional Gemma 3 1B, template fallback</td></tr>
           <tr><th scope="row">License verification</th><td class="mono">Ed25519, offline</td></tr>
           <tr><th scope="row">Audit log</th><td>Local, append-only</td></tr>
         </tbody></table></div>
@@ -80,7 +80,7 @@
         <h2 class="h2">Responsible disclosure</h2>
         <p class="lead">Found a vulnerability? Please report it privately by email rather than publicly. We will respond within 72 hours and credit researchers who wish to be credited.</p>
         <h3 class="h3">Bug reports and your privacy</h3>
-        <p>The Everyday Edition collects bug reports to help us fix problems. The Secure Edition does not collect anything. To maintain your privacy and keep things secure, we ask Secure Edition users to send any bug reports to us by email so we can address them and deliver a patch. Your subscription includes these updates and support.</p>
+        <p>The Everyday Edition may collect bug reports to help us fix problems. The Secure Edition makes no network calls and collects nothing; its diagnostics are manual, user-initiated exports. To maintain your privacy and keep things secure, we ask Secure Edition users to send any bug reports to us by email so we can address them and deliver a patch. Your subscription includes these updates and support.</p>
         <div class="acts"><a class="btn btn-p" data-contact data-subject="Security report" href="/contact/">Report a vulnerability</a></div>
       </div>
     </section>
@@ -89,7 +89,7 @@
   <footer class="site-footer">
     <div class="ftr">
       <div class="ftr-top">
-        <div><div class="ftr-brand">TRIAGE</div><p class="ftr-blurb">Private, on-device AI email triage from Triage AI LLC.</p></div>
+        <div><div class="ftr-brand">TRIAGE</div><p class="ftr-blurb">Private, on-device AI triage from Triage AI LLC.</p></div>
         <nav aria-label="Product"><h2>Product</h2><ul><li><a href="/download/">Download</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/security/">Security</a></li><li><a href="/promo/">Redeem promo code</a></li></ul></nav>
         <nav aria-label="Company"><h2>Company</h2><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
         <nav aria-label="Legal"><h2>Legal</h2><ul><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/terms/">Terms of Service</a></li><li><a href="/eula/">EULA</a></li></ul></nav>

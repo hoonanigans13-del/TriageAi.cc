@@ -48,25 +48,25 @@
       <p class="meta">Last updated: December 4, 2026 &middot; Triage AI LLC</p>
 
       <h2 id="principle">1. The core principle</h2>
-      <p>Triage AI LLC builds Triage on one architecture: <strong>your data stays on your device.</strong> Whether you use the Everyday Assistant Edition or the Sovereign Secure Edition, email triage, learning models, vaults and decision logs run locally on your hardware.</p>
+      <p>Triage AI LLC builds Triage on one architecture: <strong>your data stays on your device.</strong> Whether you use the Everyday Assistant Edition or the Sovereign Secure Edition, triage, models, vaults and decision logs run locally on your hardware.</p>
 
       <h2 id="collection">2. What we don't collect</h2>
       <p>We do not collect, transmit, store or sell your personal data through the Triage application. Specifically:</p>
       <ul>
-        <li><strong>No telemetry:</strong> the app contains no usage tracking or analytics SDKs. The Everyday Edition collects bug reports to help us fix problems; the Secure Edition collects nothing, and Secure users send bug reports to us by email instead.</li>
-        <li><strong>No cloud AI:</strong> AI inference runs on-device. Prompts and email content are not sent to cloud AI providers.</li>
-        <li><strong>No user database:</strong> there is no Triage user-account database. In the Secure Edition the app connects directly from your device to your own mail server.</li>
+        <li><strong>Secure Edition makes zero network calls:</strong> it has no INTERNET permission, transmits nothing off the device and collects no telemetry or analytics. Diagnostics are manual, user-initiated exports only; Secure users may email an export to us if they choose.</li><li><strong>Everyday Edition and Google:</strong> Gmail, Calendar and Contacts data is fetched from Google APIs only after you explicitly authorize access (OAuth). Processed data is stored locally on your device. The Everyday Edition may collect bug reports to help us fix problems.</li>
+        <li><strong>No cloud AI:</strong> AI inference runs on-device. Prompts and message content are not sent to cloud AI providers. The optional Gemma 3 1B model is imported by you as a local file; without it, a built-in offline template engine is used.</li>
+        <li><strong>No user database:</strong> there is no Triage user-account database. The Secure Edition reads only on-device data already present on your phone.</li>
       </ul>
 
       <h2 id="website">3. This website</h2>
-      <p>triageai.cc is a static website hosted on GitHub Pages. We do not run analytics, advertising or tracking scripts, we do not set cookies, and the site loads no third-party fonts. Our pages contain no forms; contacting us is by email only.</p>
+      <p>triageai.cc is a static website hosted on GitHub Pages. We do not run analytics, advertising or tracking scripts, we do not set cookies, and the site loads no third-party fonts. The only forms are the promo-code entry fields; contacting us is by email only.</p>
       <p>The Pricing page loads Paddle's checkout script from Paddle's servers so that you can purchase a plan. Like any web host, our hosting provider may process standard request data (such as IP address, user agent and requested page) under its own privacy statement. We do not have access to those logs.</p>
 
       <h2 id="payments">4. Licensing &amp; payments</h2>
       <p>Payments are processed by Paddle.com, our Merchant of Record, under <a href="https://www.paddle.com/legal/privacy" rel="noopener">Paddle's privacy policy</a>. Triage AI LLC receives only the purchase information needed to issue your signed <code>.triage-license</code> file, which is delivered by email to Secure Edition customers at the address you provide at checkout. License verification happens on your device. If you redeem a promo code, the code you type is sent to our license-signing service to issue your license file; nothing else is sent.</p>
 
       <h2 id="storage">5. Local storage &amp; vault encryption</h2>
-      <p>In the Secure Edition, local databases, email cache and audit history are encrypted with AES-256-GCM. The encryption key is protected by your device and your master passphrase. Only you hold the passphrase, so we cannot recover it for you.</p>
+      <p>In the Secure Edition, the Encrypted Local Vault is stored in a Room database protected by SQLCipher. The encryption key is wrapped by the Android Keystore, and the vault is unlocked with biometrics or a local PIN. We cannot recover your vault for you.</p>
 
       <h2 id="changes">6. Changes to this policy</h2>
       <p>If we change this policy, we will update the date above and publish the new version at this address.</p>
@@ -79,7 +79,7 @@
   <footer class="site-footer">
     <div class="ftr">
       <div class="ftr-top">
-        <div><div class="ftr-brand">TRIAGE</div><p class="ftr-blurb">Private, on-device AI email triage from Triage AI LLC.</p></div>
+        <div><div class="ftr-brand">TRIAGE</div><p class="ftr-blurb">Private, on-device AI triage from Triage AI LLC.</p></div>
         <nav aria-label="Product"><h2>Product</h2><ul><li><a href="/download/">Download</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/security/">Security</a></li><li><a href="/promo/">Redeem promo code</a></li></ul></nav>
         <nav aria-label="Company"><h2>Company</h2><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
         <nav aria-label="Legal"><h2>Legal</h2><ul><li><a href="/privacy/" aria-current="page">Privacy Policy</a></li><li><a href="/terms/">Terms of Service</a></li><li><a href="/eula/">EULA</a></li></ul></nav>

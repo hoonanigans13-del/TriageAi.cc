@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <title>Triage AI — Private, On-Device AI Email Triage</title>
-  <meta name="description" content="Triage AI is a zero-knowledge, on-device AI assistant for email triage. Two editions: Everyday Assistant and Sovereign Secure Edition. Available for Windows and Android.">
+  <title>Triage AI — Private, On-Device AI Triage</title>
+  <meta name="description" content="Triage AI is a on-device AI assistant for triage. Two editions: Everyday Assistant and Sovereign Secure Edition. Available for Windows and Android.">
   <link rel="canonical" href="https://triageai.cc/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Triage AI">
-  <meta property="og:title" content="Triage AI — Private, On-Device AI Email Triage">
-  <meta property="og:description" content="Your AI. Your data. Your device. Your rules. Email triage that runs entirely on your device.">
+  <meta property="og:title" content="Triage AI — Private, On-Device AI Triage">
+  <meta property="og:description" content="Your AI. Your data. Your device. Your rules. Triage that runs on your device.">
   <meta property="og:url" content="https://triageai.cc/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/styles.css">
@@ -40,7 +40,7 @@
     <section class="hero">
       <div class="hero-mark" aria-hidden="true"><span>TRIAGE</span></div>
       <h1 class="h1">Your AI. Your data. <span class="hl">Your device. Your rules.</span></h1>
-      <p class="lead">We built a product to serve the person using it &mdash; not our company. Finally, an app that actually does what it says: on-device email triage with nothing sent to cloud AI services.</p>
+      <p class="lead">We built a product to serve the person using it &mdash; not our company. Finally, an app that actually does what it says: on-device triage with nothing sent to cloud AI services.</p>
       <p class="lead">Triage AI is a trust-first company. Your messages, your models and your vault stay on your hardware.</p>
       <div class="acts">
         <a href="/download/" class="btn btn-p">Download Triage</a>
@@ -52,9 +52,9 @@
     <section class="wrap">
       <div class="pillars">
         <div class="pillar"><h3>Local-first</h3><p>Triage, learning and decision logs run on your device using on-device models.</p></div>
-        <div class="pillar"><h3>No telemetry</h3><p>No analytics SDKs or usage tracking in the app or on this site. Bug reports are collected only in the Everyday Edition; the Secure Edition collects nothing.</p></div>
-        <div class="pillar"><h3>Encrypted vault</h3><p>The Secure Edition protects local data with AES-256-GCM and a passphrase only you hold.</p></div>
-        <div class="pillar"><h3>Offline license</h3><p>Your license is a signed file verified on-device. There is no Triage account to create.</p></div>
+        <div class="pillar"><h3>No telemetry</h3><p>No analytics SDKs or usage tracking on this site or in the Secure Edition. Secure Edition diagnostics are manual, user-initiated exports only.</p></div>
+        <div class="pillar"><h3>Encrypted local vault</h3><p>The Secure Edition keeps local notes and secrets in an encrypted on-device database, unlocked with biometrics or a local PIN.</p></div>
+        <div class="pillar"><h3>Offline license</h3><p>Your license is a signed file imported and verified on-device. There is no Triage account to create.</p></div>
       </div>
     </section>
 
@@ -67,24 +67,24 @@
           <article class="card">
             <p class="eyebrow">Streamlined</p>
             <h3>Everyday Assistant</h3>
-            <p>Fast daily email triage with a simple email and password sign-in and biometric quick unlock.</p>
+            <p>Fast daily triage of your on-device notifications, plus Gmail, Calendar and Contacts when you choose to connect Google.</p>
             <ul>
               <li>Zero-clutter interface</li>
-              <li>Email &amp; password account link</li>
+              <li>Google data (Gmail, Calendar, Contacts) fetched only after you authorize it with Google sign-in (OAuth)</li>
               <li>Fingerprint / Touch ID / Face ID unlock</li>
-              <li>Local notification assistant</li>
+              <li>Processed data stored locally on your device</li>
             </ul>
             <a href="/download/" class="btn btn-g">Get Everyday Edition</a>
           </article>
           <article class="card featured">
-            <p class="eyebrow">Sovereign &amp; encrypted</p>
+            <p class="eyebrow">Sovereign &amp; offline</p>
             <h3>Sovereign Secure Edition</h3>
-            <p>Maximum privacy and local control: direct IMAP sync, 2FA, and a master-passphrase encrypted vault.</p>
+            <p>True zero-network operation: the app has no INTERNET permission, no cloud sync, no telemetry and no analytics.</p>
             <ul>
-              <li>Direct local IMAP mail server sync</li>
-              <li>2FA Authenticator (TOTP) protection</li>
-              <li>AES-256 master passphrase vault</li>
-              <li>Trust Meter, bylaws and local audit trail</li>
+              <li>Reads only on-device data already on the phone, stored locally</li>
+              <li>Encrypted Local Vault (Room + SQLCipher, key wrapped by Android Keystore)</li>
+              <li>Unlock with biometrics or a local PIN</li>
+              <li>Optional on-device AI (Gemma 3 1B) with a built-in offline template fallback</li>
             </ul>
             <a href="/download/" class="btn btn-p">Get Secure Edition</a>
           </article>
@@ -108,7 +108,7 @@
       <div class="ftr-top">
         <div>
           <div class="ftr-brand">TRIAGE</div>
-          <p class="ftr-blurb">Private, on-device AI email triage from Triage AI LLC.</p>
+          <p class="ftr-blurb">Private, on-device AI triage from Triage AI LLC.</p>
         </div>
         <nav aria-label="Product"><h2>Product</h2><ul>
           <li><a href="/download/">Download</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/security/">Security</a></li>

@@ -44,7 +44,7 @@
       <h2 class="h2">Security and governance principles</h2>
       <div class="card-grid">
         <article class="card"><h3>Zero-knowledge, data sovereignty</h3><p>No server-side storage of your data, no vendor-side model training and no telemetry. Your data stays on your device, in your custody.</p></article>
-        <article class="card"><h3>Explicit authorization</h3><p>The Everyday Edition accesses Google APIs (Gmail, Calendar, Contacts) only after you authorize them. The Secure Edition reads only on-device data already on your phone.</p></article>
+        <article class="card"><h3>Local device unlock</h3><p>Entry is gated by biometrics or a PIN, with optional offline TOTP computed on the device. Both editions work only with on-device data.</p></article>
         <article class="card"><h3>You stay in control</h3><p>You decide what Triage may do, and you can switch autonomous mode on or off at any time.</p></article>
         <article class="card"><h3>Local audit trail</h3><p>Decisions are recorded in a log stored on your device, never sent to a cloud.</p></article>
         <article class="card"><h3>Egress control</h3><p>The Secure Edition has no INTERNET permission, so it cannot send data off the device.</p></article>
@@ -53,7 +53,7 @@
     <section class="wrap" style="padding-top:0">
       <div class="card-grid">
         <article class="card"><h3>Encrypted Local Vault</h3><p>Local notes and secrets are stored in Room with SQLCipher. The key is wrapped by the Android Keystore and unlocked with biometrics or a local PIN.</p></article>
-        <article class="card"><h3>No network calls for processing</h3><p>The Secure Edition makes no network calls at all. The Everyday Edition contacts Google only after you authorize it.</p></article>
+        <article class="card"><h3>No network calls for processing</h3><p>The Secure Edition makes no network calls at all. The Everyday Edition makes no Google API calls and uses no login; any bug reporting is optional and user-configured.</p></article>
         <article class="card"><h3>On-device inference</h3><p>AI models run locally on your hardware.</p></article>
         <article class="card"><h3>Local audit log</h3><p>Every autonomous action is recorded in a tamper-evident log stored on your device.</p></article>
         <article class="card"><h3>Offline license</h3><p>Licenses are signed <code>.triage-license</code> files verified on-device with Ed25519. No activation server.</p></article>

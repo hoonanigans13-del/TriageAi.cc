@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <title>How it works — Triage AI</title>
-  <meta name="description" content="How Triage AI works: the Everyday and Secure editions, IMAP setup, 2FA, the encrypted vault and the Trust Meter.">
+  <meta name="description" content="How Triage AI works: the Everyday and Secure editions, the zero-network Secure Edition, the encrypted local vault and the optional on-device AI model.">
   <link rel="canonical" href="https://triageai.cc/how-it-works/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/styles.css">
@@ -41,34 +41,27 @@
         <article class="card">
           <h2 class="h2" style="font-size:22px">Everyday Assistant Edition</h2>
           <ol>
-            <li>Sign in with your email and password.</li>
-            <li>Enable biometric unlock.</li>
-            <li>Triage organizes your inbox locally.</li>
+            <li>Install and enable biometric unlock.</li>
+            <li>No account or login. Unlock with biometrics or a PIN; offline authenticator-style codes (TOTP) are optional and computed on the device.</li>
+            <li>Triage works with on-device data and stores everything locally.</li>
             <li>Accept or dismiss each suggestion in one tap.</li>
           </ol>
         </article>
         <article class="card">
           <h2 class="h2" style="font-size:22px">Sovereign Secure Edition</h2>
           <ol>
-            <li>Connect your mailbox via IMAP.</li>
-            <li>Verify with 6-digit TOTP two-factor authentication.</li>
-            <li>Create a Master Vault Passphrase (AES-256-GCM).</li>
-            <li>Set bylaws; review the Trust Meter audit and Ed25519 verification.</li>
+            <li>Install the APK. The app has no INTERNET permission, so it never goes online.</li>
+            <li>Set a local PIN or biometric unlock for the Encrypted Local Vault.</li>
+            <li>Triage reads only on-device data already on your phone.</li>
+            <li>Optionally import the Gemma 3 1B model file for on-device AI; without it, the built-in offline template engine drafts briefings and replies.</li>
           </ol>
         </article>
       </div>
     </section>
     <section class="wrap">
-      <h2 class="h2">IMAP servers</h2>
-      <p class="sect-desc">Use an App Password with your provider where required.</p>
-      <div class="table-wrap"><table>
-        <thead><tr><th scope="col">Provider</th><th scope="col">IMAP server</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Gmail</th><td class="mono">imap.gmail.com</td></tr>
-          <tr><th scope="row">Outlook / Hotmail</th><td class="mono">outlook.office365.com</td></tr>
-          <tr><th scope="row">iCloud</th><td class="mono">imap.mail.me.com</td></tr>
-          <tr><th scope="row">Yahoo</th><td class="mono">imap.mail.yahoo.com</td></tr>
-        </tbody></table></div>
+      <h2 class="h2">On-device AI model (Secure Edition)</h2>
+      <p class="sect-desc">The quantized Gemma 3 1B model (about 529&ndash;650 MB, 4 GB or more of RAM recommended) is not bundled in the APK, which keeps the download small. You import the model file yourself with the app's file picker, so the app stays fully offline with no download permission. Until you import it, Triage still generates briefings and draft replies with its built-in offline template engine.</p>
+      <p class="note">Email (IMAP) sync and mail-account two-factor authentication, and Google account connections are not included in the current release.</p>
       <div class="acts"><a href="/download/" class="btn btn-p">Download Triage</a><a href="/security/" class="btn btn-g">Security model</a></div>
     </section>
   </main>
@@ -76,7 +69,7 @@
   <footer class="site-footer">
     <div class="ftr">
       <div class="ftr-top">
-        <div><div class="ftr-brand">TRIAGE</div><p class="ftr-blurb">Private, on-device AI email triage from Triage AI LLC.</p></div>
+        <div><div class="ftr-brand">TRIAGE</div><p class="ftr-blurb">Private, on-device AI triage from Triage AI LLC.</p></div>
         <nav aria-label="Product"><h2>Product</h2><ul><li><a href="/download/">Download</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/security/">Security</a></li><li><a href="/promo/">Redeem promo code</a></li></ul></nav>
         <nav aria-label="Company"><h2>Company</h2><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
         <nav aria-label="Legal"><h2>Legal</h2><ul><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/terms/">Terms of Service</a></li><li><a href="/eula/">EULA</a></li></ul></nav>

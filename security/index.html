@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <title>Security — Triage AI</title>
-  <meta name="description" content="Triage AI security model: encrypted local vault, on-device inference, local audit log, offline license verification and no user accounts.">
+  <meta name="description" content="Triage AI security model: encrypted local vault, on-device processing, local audit log, offline license verification and no user accounts.">
   <link rel="canonical" href="https://triageai.cc/security/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/styles.css">
@@ -38,12 +38,12 @@
     </section>
     <section class="wrap" style="padding-top:0">
       <div class="card-grid">
-        <article class="card"><h3>AES-256 vault</h3><p>The Secure Edition encrypts its local database, email cache and audit history with AES-256-GCM, protected by your master passphrase.</p></article>
+        <article class="card"><h3>Encrypted vault</h3><p>The Secure Edition keeps its local database and audit history in an encrypted vault, protected by a passphrase only you hold.</p></article>
         <article class="card"><h3>No network calls for processing</h3><p>Triage does not send your email content to Triage AI servers or to cloud AI providers.</p></article>
-        <article class="card"><h3>On-device inference</h3><p>AI models run locally on your hardware.</p></article>
-        <article class="card"><h3>Local audit log</h3><p>Every autonomous action is recorded in a tamper-evident log stored on your device.</p></article>
+        <article class="card"><h3>On-device processing</h3><p>Triage, learning and decision logs run locally on your hardware — nothing is sent to cloud AI services.</p></article>
+        <article class="card"><h3>Local audit log</h3><p>Suggestions, approvals and actions are recorded in a local audit log stored on your device, so you can see what Triage did and why.</p></article>
         <article class="card"><h3>Offline license</h3><p>Licenses are signed <code>.triage-license</code> files verified on-device with Ed25519. No activation server.</p></article>
-        <article class="card"><h3>No account or breach surface</h3><p>We operate no user-account database. The app connects directly from your device to your mail server over IMAP.</p></article>
+        <article class="card"><h3>No account or breach surface</h3><p>We operate no user-account database, and there is no Triage login. Everyday connects directly from your device to your mail server over IMAP; Secure makes no network calls at all.</p></article>
       </div>
     </section>
     <section class="wrap">
@@ -51,12 +51,12 @@
       <div class="table-wrap"><table>
         <thead><tr><th scope="col">Property</th><th scope="col">Detail</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Vault encryption</th><td class="mono">AES-256-GCM</td></tr>
+          <tr><th scope="row">Vault</th><td>Encrypted on device, passphrase only you hold</td></tr>
           <tr><th scope="row">Data at rest</th><td>Encrypted on device</td></tr>
           <tr><th scope="row">Processing network calls</th><td>None</td></tr>
-          <tr><th scope="row">Mail connection</th><td>Direct IMAP from your device to your mail provider</td></tr>
+          <tr><th scope="row">Mail connection</th><td>Everyday: direct IMAP from your device to your mail server. Secure: none — no network calls</td></tr>
           <tr><th scope="row">Telemetry</th><td>None</td></tr>
-          <tr><th scope="row">AI inference</th><td>On-device</td></tr>
+          <tr><th scope="row">Processing</th><td>On-device</td></tr>
           <tr><th scope="row">License verification</th><td class="mono">Ed25519, offline</td></tr>
           <tr><th scope="row">Audit log</th><td>Local, append-only</td></tr>
         </tbody></table></div>

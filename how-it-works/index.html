@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <title>How it works — Triage AI</title>
-  <meta name="description" content="How Triage AI works: the Everyday and Secure editions, IMAP setup, 2FA, the encrypted vault and the Trust Meter.">
+  <meta name="description" content="How Triage AI works: the Everyday and Secure editions, Everyday IMAP setup, offline TOTP, the encrypted vault and the Trust Meter.">
   <link rel="canonical" href="https://triageai.cc/how-it-works/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/styles.css">
@@ -34,33 +34,33 @@
     <section class="wrap">
       <p class="eyebrow">How it works</p>
       <h1 class="h1">Two editions. <span class="hl">One principle.</span></h1>
-      <p class="lead">Both editions run entirely on your device. Choose the one that fits how you work.</p>
+      <p class="lead">Both editions run on your device. Same core — the only difference is the network. Your device. Your data. Your rules. Your AI.</p>
     </section>
     <section class="wrap" style="padding-top:0">
       <div class="mode-grid">
         <article class="card">
           <h2 class="h2" style="font-size:22px">Everyday Assistant Edition</h2>
           <ol>
-            <li>Sign in with your email and password.</li>
-            <li>Enable biometric unlock.</li>
-            <li>Triage organizes your inbox locally.</li>
-            <li>Accept or dismiss each suggestion in one tap.</li>
+            <li>No account, no sign-in. Connect your mailbox via IMAP — directly from your device to your mail server, no Google APIs, no middleman.</li>
+            <li>Enable biometric/PIN unlock if you want it; every feature is individually switchable.</li>
+            <li>Triage organizes your inbox locally and surfaces what decisions need to be made.</li>
+            <li>Accept or dismiss each suggestion in one tap, building trust one approval at a time.</li>
           </ol>
         </article>
         <article class="card">
           <h2 class="h2" style="font-size:22px">Sovereign Secure Edition</h2>
           <ol>
-            <li>Connect your mailbox via IMAP.</li>
-            <li>Verify with 6-digit TOTP two-factor authentication.</li>
-            <li>Create a Master Vault Passphrase (AES-256-GCM).</li>
-            <li>Set bylaws; review the Trust Meter audit and Ed25519 verification.</li>
+            <li>Secure makes no calls at all — no internet permission, no login, no IMAP, no cloud. It works only with data already on your device.</li>
+            <li>Create your vault passphrase — only you hold it.</li>
+            <li>Set up the offline TOTP authenticator and biometric/PIN app lock if you want them.</li>
+            <li>Set bylaws; review the Trust Meter audit. The user always has control!</li>
           </ol>
         </article>
       </div>
     </section>
     <section class="wrap">
-      <h2 class="h2">IMAP servers</h2>
-      <p class="sect-desc">Use an App Password with your provider where required.</p>
+      <h2 class="h2">Everyday IMAP servers</h2>
+      <p class="sect-desc">Everyday only — Secure never connects. Use an App Password with your provider where required.</p>
       <div class="table-wrap"><table>
         <thead><tr><th scope="col">Provider</th><th scope="col">IMAP server</th></tr></thead>
         <tbody>

@@ -5,14 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <title>Triage AI — Private, On-Device AI Email Triage</title>
-  <meta name="description" content="Triage AI is a zero-knowledge, on-device AI assistant for email triage. Two editions: Everyday Assistant and Sovereign Secure Edition. Available for Windows and Android.">
+  <meta name="description" content="Your device. Your data. Your rules. Your AI. Triage is a trust-first assistant that lives on your device — not in some cloud. Everyday and Secure editions for Android, Windows and Linux.">
   <link rel="canonical" href="https://triageai.cc/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Triage AI">
   <meta property="og:title" content="Triage AI — Private, On-Device AI Email Triage">
-  <meta property="og:description" content="Your AI. Your rules. Email triage that runs entirely on your device.">
+  <meta property="og:description" content="Your device. Your data. Your rules. Your AI.">
+  <meta property="og:image" content="https://triageai.cc/assets/triage-shield.svg">
   <meta property="og:url" content="https://triageai.cc/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/svg+xml" sizes="192x192" href="/assets/icon-192.svg">
+  <link rel="apple-touch-icon" sizes="512x512" href="/assets/icon-512.svg">
   <link rel="stylesheet" href="/styles.css">
   <script defer src="/site.js"></script>
 </head>
@@ -22,7 +25,7 @@
 
   <header class="site-header">
     <div class="hdr">
-      <a href="/" class="brand" aria-label="Triage AI home">TRIAGE</a>
+      <a href="/" class="brand" aria-label="Triage AI home"><img src="/assets/triage-shield.svg" alt="" width="32" height="32">TRIAGE</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav id="site-nav" class="nav" aria-label="Primary">
         <a href="/#editions">Editions</a>
@@ -38,9 +41,9 @@
 
   <main id="main">
     <section class="hero">
-      <div class="hero-mark" aria-hidden="true"><span>TRIAGE</span></div>
-      <h1 class="h1">Your AI. <span class="hl">Your rules.</span></h1>
-      <p class="lead">A zero-knowledge, on-device AI assistant for email triage. Your messages, your models and your vault stay on your hardware &mdash; nothing is sent to cloud AI services.</p>
+      <div class="hero-mark"><img src="/assets/triage-shield.svg" alt="Triage emblem — a teal and chrome shield" width="220" height="220"></div>
+      <h1 class="h1">Your device. Your data. <span class="hl">Your rules. Your AI.</span></h1>
+      <p class="lead">Triage is a trust-first assistant that lives on your device &mdash; not in some cloud. It triages your day, surfaces what decisions need to be made, while learning and building your trust one suggestion, and one approval at a time. We collect absolutely no data. We don't want it, and we don't want to sell it.</p>
       <div class="acts">
         <a href="/download/" class="btn btn-p">Download Triage</a>
         <a href="/how-it-works/" class="btn btn-g">How it works</a>
@@ -50,40 +53,40 @@
     <hr class="divider">
     <section class="wrap">
       <div class="pillars">
-        <div class="pillar"><h3>Local-first</h3><p>Triage, learning and decision logs run on your device using on-device models.</p></div>
+        <div class="pillar"><h3>Local-first, for real</h3><p>Triage, learning, and decision logs run on your device. Nothing is sent to cloud AI services.</p></div>
         <div class="pillar"><h3>No telemetry</h3><p>No analytics SDKs, no crash reporters, no usage tracking &mdash; in the app or on this site.</p></div>
-        <div class="pillar"><h3>Encrypted vault</h3><p>The Secure Edition protects local data with AES-256-GCM and a passphrase only you hold.</p></div>
-        <div class="pillar"><h3>Offline license</h3><p>Your license is a signed file verified on-device. There is no Triage account to create.</p></div>
-      </div>
+        <div class="pillar"><h3>No account</h3><p>No Triage login to create, no password for us to lose. Your license is a signed file verified on your device.</p></div>
+        <div class="pillar"><h3>You're in control</h3><p>Every feature and permission is individually switchable &mdash; turn anything off, turn it back on, no penalty, no nagging.</p></div>
+        <div class="pillar"><h3>We never pull. You send.</h3><p>Bug reports are a button you press, previewed and edited by you before anything leaves your device.</p></div>
+              </div>
     </section>
 
     <section id="editions" class="band">
       <div class="wrap">
         <p class="eyebrow">Two editions</p>
-        <h2 class="h2">Pick the experience that fits you.</h2>
-        <p class="sect-desc">Choose streamlined everyday triage, or the full sovereign security suite.</p>
+        <h2 class="h2">Same core. One difference: the network.</h2>
         <div class="card-grid">
           <article class="card">
-            <p class="eyebrow">Streamlined</p>
-            <h3>Everyday Assistant</h3>
-            <p>Fast daily email triage with a simple email and password sign-in and biometric quick unlock.</p>
+            <p class="eyebrow">Connected &mdash; on your terms</p>
+            <h3>Everyday</h3>
+            <p>Everyday talks IMAP directly from your device to <em>your</em> mail server. No Google APIs, no middleman, no Triage server in between.</p>
             <ul>
-              <li>Zero-clutter interface</li>
-              <li>Email &amp; password account link</li>
-              <li>Fingerprint / Touch ID / Face ID unlock</li>
-              <li>Local notification assistant</li>
+              <li>Direct IMAP sync to your mail server</li>
+              <li>Morning review card: what needs you today, one decision at a time</li>
+              <li>Trust meter that starts at 50% and earns its way up to 100%</li>
+              <li>Local notifications, calendar, contacts, and call awareness &mdash; each optional</li>
             </ul>
             <a href="/download/" class="btn btn-g">Get Everyday Edition</a>
           </article>
           <article class="card featured">
-            <p class="eyebrow">Sovereign &amp; encrypted</p>
-            <h3>Sovereign Secure Edition</h3>
-            <p>Maximum privacy and local control: direct IMAP sync, 2FA, and a master-passphrase encrypted vault.</p>
+            <p class="eyebrow">Zero network</p>
+            <h3>Secure</h3>
+            <p>Makes no calls. At all. No internet permission, no login, no API, no cloud &mdash; check the permissions yourself. Secure works only with data already on your device.</p>
             <ul>
-              <li>Direct local IMAP mail server sync</li>
-              <li>2FA Authenticator (TOTP) protection</li>
-              <li>AES-256 master passphrase vault</li>
-              <li>Trust Meter, bylaws and local audit trail</li>
+              <li>Zero network access, provable in the app permissions</li>
+              <li>Encrypted local vault, passphrase only you hold</li>
+              <li>Offline TOTP authenticator and biometric/PIN app lock</li>
+              <li>Same trust meter, same morning card, same control</li>
             </ul>
             <a href="/download/" class="btn btn-p">Get Secure Edition</a>
           </article>
@@ -92,9 +95,15 @@
     </section>
 
     <section class="wrap center">
+      <p class="eyebrow">Trust, earned</p>
+      <h2 class="h2">Trust starts at 50% &mdash; a fair coin flip.</h2>
+      <p class="sect-desc">Accept its suggestions and trust rises; decline and it falls. At 97%, <em>you</em> may choose autonomous mode for routine items, collapsing the popups into one daily review card. Never full autonomy, and you can switch it off any time, like nothing ever happened. The user always has control!</p>
+    </section>
+
+    <section class="wrap center">
       <p class="eyebrow">Platforms</p>
-      <h2 class="h2">Available for Windows and Android.</h2>
-      <p class="sect-desc">Linux and iOS versions are in preparation. Installers are listed with file sizes and checksums on the download page.</p>
+      <h2 class="h2">Android, Windows, and Linux.</h2>
+      <p class="sect-desc">Downloaded directly from here, with published SHA-256 checksums. No app stores, on purpose: nobody stands between you and your software. (No Apple version: their rules don't allow the control we promise you.)</p>
       <div class="acts">
         <a href="/download/" class="btn btn-p">Go to downloads</a>
         <a href="/pricing/" class="btn btn-g">View pricing</a>
@@ -107,7 +116,7 @@
       <div class="ftr-top">
         <div>
           <div class="ftr-brand">TRIAGE</div>
-          <p class="ftr-blurb">Private, on-device AI email triage from Triage AI LLC.</p>
+          <p class="ftr-blurb">Your device. Your data. Your rules. Your AI.</p>
         </div>
         <nav aria-label="Product"><h2>Product</h2><ul>
           <li><a href="/download/">Download</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/security/">Security</a></li>
